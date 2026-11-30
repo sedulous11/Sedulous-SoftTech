@@ -1,0 +1,505 @@
+@import "tailwindcss";
+
+/*
+  Sedulous SoftTech — calm corporate theme
+  Two colours only: navy (ink) and the logo cyan (brand).
+  ink        headings, dark bands, footer
+  slate      body text
+  soft       pale section background
+  line       hairlines
+  brand      logo cyan for buttons, icons, highlights
+  brand-deep readable cyan for links/text on white
+*/
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* every transition-* utility without its own duration/ease uses this soft ease-out */
+  --default-transition-duration: 350ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* dark theme, modelled on the reference sites */
+  --color-night: #060a12;
+  --color-night-2: #0a1020;
+  --color-panel: #0e1526;
+  --color-panel-2: #141d31;
+  --color-soft: #080d18;
+  --color-line: #1e2a40;
+  --color-ink: #ffffff;
+  --color-slate: #9aa6ba;
+  --color-brand: #12b0e6;
+  --color-brand-2: #0b93c4;
+  --color-brand-deep: #4cc6f0;
+  --color-brand-soft: #0c2433;
+
+  --animate-kenburns: kenburns 24s ease-out both;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/*
+  Light theme — used when the visitor's system is set to light.
+  Photo heroes, page headers, the footer and a few gradient cards keep the dark
+  palette via the .theme-dark class.
+*/
+@media (prefers-color-scheme: light) {
+  :root {
+    /* navy-tinted light palette: headings in brand navy, cool blue-white bands */
+    --color-night: #ffffff;
+    --color-night-2: #eaf3fa;
+    --color-panel: #ffffff;
+    --color-panel-2: #f0f5f9;
+    --color-soft: #f5f9fc;
+    --color-line: #d9e3ed;
+    --color-ink: #0a1a2f;
+    --color-slate: #4a5a70;
+    --color-brand-deep: #0782b0;
+    --color-brand-soft: #e0f4fb;
+  }
+
+  /* tinted sections get a soft cyan wash and a faint grid so they read as bands */
+  section.bg-night-2,
+  section.bg-soft {
+    background-image:
+      radial-gradient(55% 45% at 85% 0%, rgba(18, 176, 230, 0.16), transparent 70%),
+      radial-gradient(45% 40% at 0% 100%, rgba(18, 176, 230, 0.1), transparent 70%);
+  }
+
+  /* white sections get a very light glow at the top so they aren't flat */
+  #main section:not(.bg-night-2):not(.bg-soft):not(.theme-dark):not(.bg-panel) {
+    background-image: radial-gradient(60% 30% at 50% 0%, rgba(18, 176, 230, 0.07), transparent 70%);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  /* layered navy shadow so cards lift off the page */
+  .card {
+    box-shadow:
+      0 1px 2px rgba(10, 26, 47, 0.05),
+      0 22px 48px -24px rgba(10, 26, 47, 0.34);
+  }
+  .card:hover {
+    box-shadow:
+      0 1px 2px rgba(10, 26, 47, 0.06),
+      0 28px 56px -28px rgba(7, 130, 176, 0.4);
+  }
+}
+
+.theme-dark {
+  --color-night: #060a12;
+  --color-night-2: #0a1020;
+  --color-panel: #0e1526;
+  --color-panel-2: #141d31;
+  --color-soft: #080d18;
+  --color-line: #1e2a40;
+  --color-ink: #ffffff;
+  --color-slate: #9aa6ba;
+  --color-brand-deep: #4cc6f0;
+  --color-brand-soft: #0c2433;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    @apply bg-night font-sans text-[17px] leading-relaxed text-slate antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  ::selection {
+    background: var(--color-brand);
+    color: white;
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--color-panel);
+    border: 1px solid var(--color-line);
+    /* shadow and border ease in and out instead of snapping on hover */
+    transition:
+      box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-lift {
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card-lift:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  .glass-dark {
+    background: rgba(10, 37, 64, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .link {
+    @apply font-semibold text-brand-deep underline decoration-brand/40 decoration-2 underline-offset-4 transition-colors hover:decoration-brand-deep;
+  }
+
+  .kicker {
+    @apply inline-flex items-center gap-2 text-[15px] font-bold text-brand-deep;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.live-dot {
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- motion helpers ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* light sweep across buttons and cards on hover */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shine:hover::after {
+  transform: translateX(120%);
+}
+
+/* animated underline for nav links */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-underline:hover::after,
+.nav-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- Sedulous card system ----------
+   Every .card gets a cursor-following glow inside and a border that lights up
+   around the cursor. --x / --y are set by the pointer listener in MainLayout. */
+.card {
+  position: relative;
+  isolation: isolate;
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.card::before {
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    420px circle at var(--x, 50%) var(--y, 0%),
+    color-mix(in srgb, var(--color-brand) 13%, transparent),
+    transparent 60%
+  );
+}
+
+.card::after {
+  inset: -1px;
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--x, 50%) var(--y, 0%),
+    var(--color-brand),
+    transparent 70%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.card:hover::before,
+.card:hover::after {
+  opacity: 1;
+}
+
+/* faint dot grid, used as a card/section texture */
+.dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 14%, transparent) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+/* reverse-direction marquee and speed variants */
+.marquee-reverse {
+  animation: marquee 38s linear infinite reverse;
+}
+
+.marquee-wrap:hover .marquee-reverse {
+  animation-play-state: paused;
+}
+
+.marquee-slow {
+  animation-duration: 55s;
+}
+
+/* ---------- film grain ----------
+   Generated noise (SVG feTurbulence) layered softly over dark areas. It shifts
+   in small steps so it feels like film rather than a static pattern. */
+.grain {
+  position: absolute;
+  inset: -50%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(3) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-3%, 2%); }
+  66% { transform: translate(2%, -3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ---------- infinite grid (hero) ---------- */
+.infinite-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: grid-drift 7s linear infinite;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 30% 60%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 65% at 30% 60%, #000 20%, transparent 75%);
+}
+
+@keyframes grid-drift {
+  to {
+    background-position: 64px 64px;
+  }
+}
+
+/* slow streaks of cyan light drifting across a dark panel (CTA cards) */
+.aurora {
+  position: absolute;
+  inset: -40% -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 18% at 30% 55%, rgba(18, 176, 230, 0.55), transparent 70%),
+    radial-gradient(30% 12% at 65% 45%, rgba(127, 220, 255, 0.4), transparent 70%),
+    radial-gradient(45% 14% at 50% 65%, rgba(10, 127, 176, 0.5), transparent 70%);
+  filter: blur(28px);
+  animation: aurora 14s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  0% { transform: translateX(-12%) rotate(-8deg) scaleY(0.9); }
+  50% { transform: translateX(6%) rotate(-4deg) scaleY(1.15); }
+  100% { transform: translateX(14%) rotate(-10deg) scaleY(0.95); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora { animation: none; }
+}
+
+/* clients on a slowly turning arc (counter-clockwise, so the top moves right to left) */
+.logo-arc-ring {
+  animation: logo-arc 200s linear infinite reverse;
+}
+@media (max-width: 639px) {
+  .logo-arc-ring { animation-duration: 110s; }
+}
+.logo-arc:hover .logo-arc-ring {
+  animation-play-state: paused;
+}
+@keyframes logo-arc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-arc-ring { animation: none; }
+}
+
+/* ---------- v29: shine sweep on main buttons ---------- */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: -60%;
+  width: 45%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: btn-shine 5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes btn-shine {
+  0%, 64% { left: -60%; }
+  100% { left: 135%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after { display: none; }
+}
+
+/* ---------- v29: blog 3D glass deck ---------- */
+.deck-panel {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(10, 20, 36, 0.55);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: box-shadow 0.5s ease, border-color 0.5s ease, filter 0.5s ease;
+}
+.deck-panel.is-focused {
+  border-color: rgba(18, 176, 230, 0.5);
+  box-shadow: 0 0 0 1px rgba(18, 176, 230, 0.15), 0 0 50px -10px rgba(18, 176, 230, 0.5), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+}
+.deck-panel:hover {
+  border-color: rgba(18, 176, 230, 0.75);
+  box-shadow: 0 0 0 1px rgba(18, 176, 230, 0.3), 0 0 60px -8px rgba(18, 176, 230, 0.6), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+  filter: brightness(1.08);
+}
+.deck-glass {
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 28%, transparent 45%),
+    linear-gradient(to top, rgba(5, 12, 24, 0.35), transparent 40%);
+  pointer-events: none;
+  overflow: hidden;
+}
+.deck-glass::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  width: 30%;
+  left: -50%;
+  transform: rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  animation: deck-sheen 6s ease-in-out infinite;
+}
+.deck-panel:hover .deck-glass::after { animation-duration: 1.8s; }
+@keyframes deck-sheen {
+  0%, 55% { left: -60%; }
+  100% { left: 140%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-glass::after { animation: none; }
+}

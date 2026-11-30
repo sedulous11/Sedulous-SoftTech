@@ -1,0 +1,35 @@
+import {
+  LuUsers, LuCpu, LuBuilding2, LuTrainFront, LuLandmark, LuHeartPulse, LuGlobe, LuSparkles, LuFileText, LuActivity,
+  LuWallet, LuTrendingUp, LuRocket, LuMessageSquareCode, LuMessagesSquare, LuTarget, LuCalendarDays, LuLaptop, LuAward,
+  LuBookOpen, LuSend, LuPhoneCall, LuCode, LuHandshake,
+} from "react-icons/lu";
+
+/* the short icon names used in data/extra.js */
+export const keyIcons = {
+  people: LuUsers,
+  users: LuUsers,
+  chip: LuCpu,
+  cpu: LuCpu,
+  building: LuBuilding2,
+  train: LuTrainFront,
+  landmark: LuLandmark,
+  heart: LuHeartPulse,
+  globe: LuGlobe,
+  sparkles: LuSparkles,
+  file: LuFileText,
+  activity: LuActivity,
+  wallet: LuWallet,
+  trending: LuTrendingUp,
+  rocket: LuRocket,
+  review: LuMessageSquareCode,
+  chat: LuMessagesSquare,
+  target: LuTarget,
+  calendar: LuCalendarDays,
+  laptop: LuLaptop,
+  award: LuAward,
+  book: LuBookOpen,
+  send: LuSend,
+  phone: LuPhoneCall,
+  code: LuCode,
+  handshake: LuHandshake,
+};
