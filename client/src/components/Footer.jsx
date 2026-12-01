@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
-import { LuMail, LuPhone, LuMapPin, LuChevronRight, LuArrowUpRight, LuSparkles } from "react-icons/lu";
+import { LuMail, LuPhone, LuMapPin, LuChevronRight, LuSparkles } from "react-icons/lu";
 import Container from "./Container";
 import Button from "./Button";
 import LiveClock from "./LiveClock";
@@ -34,12 +34,12 @@ function ContactRow({ icon: Icon, label, children, href }) {
   const Tag = href ? "a" : "div";
   return (
     <Tag href={href} className="group flex items-start gap-3.5">
-      <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/[.06] text-brand ring-1 ring-white/10 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:bg-brand group-hover:text-white">
+      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-white/[.06] text-brand ring-1 ring-white/10 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:bg-brand group-hover:text-white">
         <Icon aria-hidden="true" className="size-[18px]" />
       </span>
       <span className="pt-0.5">
         <span className="block text-[12px] font-semibold text-white/45">{label}</span>
-        <span className="block text-[15px] font-semibold text-white/85 transition-colors group-hover:text-white">{children}</span>
+        <span className="block text-[14px] font-semibold text-white/85 transition-colors group-hover:text-white">{children}</span>
       </span>
     </Tag>
   );
@@ -91,36 +91,30 @@ function Footer() {
         </motion.div>
       </Container>
 
-      <Container className="mt-12 lg:-mt-4">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pb-10 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr] lg:gap-8">
+      {/* compact footer: brand + newsletter, two link columns, contact; then one bottom bar */}
+      <Container className="mt-12 lg:-mt-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 pb-10 lg:grid-cols-[1.45fr_0.8fr_0.8fr_1.25fr] lg:gap-10">
           <div className="col-span-2 lg:col-span-1">
             <Link to="/" className="inline-flex items-center gap-3" aria-label="Sedulous SoftTech home">
-              <span className="grid size-11 place-items-center rounded-xl bg-[#fff]">
-                <img src="/mark.png" alt="" className="size-8" />
+              <span className="grid size-10 place-items-center rounded-xl bg-[#fff]">
+                <img src="/mark.png" alt="" className="size-7" />
               </span>
-              <span className="font-display text-xl font-extrabold tracking-[-0.02em]">
+              <span className="font-display text-lg font-extrabold tracking-[-0.02em]">
                 Sedulous <span className="text-brand">SoftTech</span>
               </span>
             </Link>
-            <p className="mt-4 max-w-xs text-[14.5px] leading-6 text-white/60">
-              An IIT-led engineering company building software, IoT devices and AI systems for
-              Indian Railways, PSUs and growing businesses.
+            <p className="mt-3 max-w-sm text-[14px] leading-6 text-white/60">
+              IIT-led engineering for software, IoT devices and AI — trusted by Indian Railways, PSUs and growing businesses.
             </p>
-            <SocialLinks className="mt-6" />
-            <Link
-              to="/careers"
-              className="group mt-6 inline-flex items-center gap-2 rounded-full bg-white/[.06] py-2 pl-2 pr-4 text-[14px] font-semibold text-white/85 ring-1 ring-white/10 transition hover:bg-white/10"
-            >
-              <span className="rounded-full bg-brand px-2.5 py-0.5 text-[12px] font-bold text-white">Hiring</span>
-              Join our team
-              <LuArrowUpRight aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </Link>
+            <p className="mt-5 text-[13px] font-semibold text-white/80">Get our notes in your inbox</p>
+            <div className="mt-2 max-w-sm">
+              <NewsletterForm source="footer" />
+            </div>
           </div>
 
           <nav aria-label="Services">
-            <h3 className="text-[15px] font-bold text-white">Services</h3>
-            <span aria-hidden="true" className="mt-3 block h-0.5 w-8 rounded-full bg-brand" />
-            <ul className="mt-5 space-y-2.5 text-[14.5px]">
+            <h3 className="text-[14px] font-bold text-white">Services</h3>
+            <ul className="mt-4 space-y-2 text-[14px]">
               {services.map((s) => (
                 <li key={s.slug}>
                   <FooterLink to={`/services/${s.slug}`}>{s.title}</FooterLink>
@@ -130,21 +124,22 @@ function Footer() {
           </nav>
 
           <nav aria-label="Company">
-            <h3 className="text-[15px] font-bold text-white">Company</h3>
-            <span aria-hidden="true" className="mt-3 block h-0.5 w-8 rounded-full bg-brand" />
-            <ul className="mt-5 space-y-2.5 text-[14.5px]">
+            <h3 className="text-[14px] font-bold text-white">Company</h3>
+            <ul className="mt-4 space-y-2 text-[14px]">
               {companyLinks.map((l) => (
                 <li key={l.to}>
-                  <FooterLink to={l.to}>{l.label}</FooterLink>
+                  <FooterLink to={l.to}>
+                    {l.label}
+                    {l.to === "/careers" && <span className="ml-2 rounded-full bg-brand px-2 py-px text-[11px] font-bold text-white">Hiring</span>}
+                  </FooterLink>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div className="col-span-2 sm:col-span-1 lg:col-span-1">
-            <h3 className="text-[15px] font-bold text-white">Get in touch</h3>
-            <span aria-hidden="true" className="mt-3 block h-0.5 w-8 rounded-full bg-brand" />
-            <div className="mt-4 space-y-3">
+          <div className="col-span-2 lg:col-span-1">
+            <h3 className="text-[14px] font-bold text-white">Get in touch</h3>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
               <ContactRow icon={LuMail} label="Email" href={`mailto:${company.email}`}>
                 {company.email}
               </ContactRow>
@@ -155,37 +150,24 @@ function Footer() {
                 {company.office.lines.join(", ")}
               </ContactRow>
             </div>
+            <SocialLinks className="mt-5" />
           </div>
         </div>
       </Container>
 
-      {/* newsletter subscription */}
-      <div className="relative border-t border-white/10 py-10">
-        <Container className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
-          <div>
-            <p className="font-display text-[1.35rem] font-semibold text-white">Get our notes in your inbox</p>
-            <p className="mt-1.5 text-[15px] leading-7 text-white/60">Occasional articles on software, devices and data. No spam, unsubscribe any time.</p>
-          </div>
-          <NewsletterForm source="footer" />
-        </Container>
-      </div>
-
-      <div className="relative border-t border-white/10 py-10">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-[radial-gradient(60%_100%_at_50%_100%,rgba(18,176,230,.28),transparent)]" />
-        <Container className="relative">
-          <LiveClock />
-        </Container>
-      </div>
+      {/* bottom bar: live office time, legal links, copyright */}
       <div className="relative border-t border-white/10">
-        <Container>
-          <div className="flex flex-col items-center gap-3 py-5 text-[13.5px] text-white/55">
-            <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-              <Link to="/privacy-policy" className="transition-colors hover:text-white">Privacy Policy</Link>
-              <Link to="/terms" className="transition-colors hover:text-white">Terms & Conditions</Link>
-              <Link to="/cookie-policy" className="transition-colors hover:text-white">Cookie Policy</Link>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[radial-gradient(60%_100%_at_50%_100%,rgba(18,176,230,.18),transparent)]" />
+        <Container className="relative">
+          <div className="flex flex-col items-center gap-3 py-5 text-[13px] text-white/55 lg:flex-row lg:justify-between">
+            <LiveClock compact />
+            <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-4 gap-y-1.5">
+              <Link to="/privacy-policy" className="transition-colors hover:text-white">Privacy</Link>
+              <Link to="/terms" className="transition-colors hover:text-white">Terms</Link>
+              <Link to="/cookie-policy" className="transition-colors hover:text-white">Cookies</Link>
               <button type="button" onClick={() => setConsent(null)} className="transition-colors hover:text-white">Cookie settings</button>
             </nav>
-            <p className="text-center">© {new Date().getFullYear()} Sedulous SoftTech. All rights reserved.</p>
+            <p className="text-center">© {new Date().getFullYear()} Sedulous SoftTech</p>
           </div>
         </Container>
       </div>

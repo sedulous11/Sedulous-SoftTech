@@ -115,7 +115,7 @@ export const legal = {
       {
         h: "Essential",
         p: ["Always on. These keep the website working and remember your cookie choice."],
-        list: ["sedulous-consent (local storage): your cookie choice. Kept until you clear it.", "sedulous-loaded (session storage): makes sure the loading animation only shows once per visit."],
+        list: ["sedulous-consent (local storage): your cookie choice. Kept until you clear it."],
       },
       {
         h: "Analytics (only with your consent)",

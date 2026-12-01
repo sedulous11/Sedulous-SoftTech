@@ -6,7 +6,6 @@ import Footer from "../components/Footer";
 import { BackToTop } from "../components/ScrollExtras";
 import WhatsAppButton from "../components/WhatsAppButton";
 import CookieBanner from "../components/CookieBanner";
-import Loader from "../components/Loader";
 import { initAnalytics, trackPage } from "../lib/analytics";
 
 function ScrollToTop() {
@@ -90,7 +89,6 @@ function MainLayout() {
       <WhatsAppButton />
       <BackToTop />
       <CookieBanner />
-      <Loader />
     </>
   );
 }

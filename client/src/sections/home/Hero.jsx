@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Container from "../../components/Container";
 import Button from "../../components/Button";
 import Grain from "../../components/Grain";
-import ParticleGlobe from "../../components/art/ParticleGlobe";
 
 const scenes = [
   { src: "/photos/hero-train.webp", pos: "object-[65%_center]" },
@@ -120,13 +119,6 @@ function Hero() {
       <Grain />
       {/* soft light beam from the top-left corner */}
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[140%] w-[420px] rotate-[28deg] bg-[linear-gradient(180deg,rgba(18,176,230,.38),rgba(18,176,230,0)_70%)] blur-3xl" />
-      {/* dot globe on the right; ripples under the pointer */}
-      <div aria-hidden="true" className="absolute right-[2%] top-[6%] hidden size-[min(44vw,600px)] lg:block">
-        <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(closest-side,rgba(3,10,22,.85),rgba(3,10,22,.45)_70%,transparent)]" />
-        <div className="absolute inset-[22%] rounded-full bg-brand/30 blur-[80px]" />
-        <ParticleGlobe className="relative size-full" />
-      </div>
-
       <Container className="relative grid w-full gap-12 pb-16 pt-40 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:pb-20">
         <div>
           <motion.p {...rise(0.05)} className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/10 px-3.5 py-1.5 text-[13px] font-semibold text-[#4ade80] backdrop-blur">

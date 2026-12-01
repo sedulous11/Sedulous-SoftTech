@@ -59,7 +59,7 @@ function TechStack() {
   const half = Math.ceil(items.length / 2);
 
   return (
-    <section className="theme-dark overflow-hidden bg-night-2 py-16 sm:py-24 lg:py-28">
+    <section className="overflow-hidden border-y border-line bg-night-2 py-16 sm:py-24 lg:py-28">
       <Container>
         <SectionHeading
           center

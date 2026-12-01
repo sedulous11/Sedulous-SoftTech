@@ -207,24 +207,19 @@ function AiConsole({ reduce }) {
 
 const consoles = { bio: AttendanceConsole, gas: GasConsole, ai: AiConsole };
 
-/* title, tagline and live console for one product */
+/* live console for one product (it's a screen, so it stays dark in both themes) */
 function ProductPanel({ p, reduce, sizer = false }) {
   const Console = consoles[p.key];
   return (
-    <>
-      <h3 className="text-[1.6rem] font-semibold tracking-[-0.02em] text-white">{p.title}</h3>
-                  <p className="mt-2 text-[15.5px] leading-7 text-white/70">{p.tagline}</p>
-                  <div className="mt-6 rounded-2xl bg-[#060d1a]/80 p-5 ring-1 ring-white/10">
-                    <p className="mb-4 flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-brand">
-                      <LuRadio aria-hidden="true" className="size-3.5" /> Live console
-                      <span className="font-medium normal-case tracking-normal text-white/40">· demo data</span>
-                    </p>
-                    <Console reduce={reduce} sizer={sizer} />
-                  </div>
-    </>
+    <div className="theme-dark rounded-2xl bg-[#060d1a] p-5 ring-1 ring-white/10 shadow-[0_24px_50px_-28px_rgba(10,26,47,.7)]">
+      <p className="mb-4 flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-brand">
+        <LuRadio aria-hidden="true" className="size-3.5" /> Live console
+        <span className="font-medium normal-case tracking-normal text-white/40">· demo data</span>
+      </p>
+      <Console reduce={reduce} sizer={sizer} />
+    </div>
   );
 }
-
 
 /* ---------- product stage ---------- */
 
@@ -232,16 +227,16 @@ const SPOTS = ["left-0 top-[8%]", "right-0 top-[40%]", "left-[4%] bottom-[8%]"];
 
 function DeviceStage({ p, reduce }) {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[420px]">
+    <div className="relative mx-auto aspect-square w-full max-w-[380px]">
       {/* glow and rotating rings */}
-      <div aria-hidden="true" className="absolute inset-[14%] rounded-full bg-brand/30 blur-[70px]" />
+      <div aria-hidden="true" className="absolute inset-[14%] rounded-full bg-brand/25 blur-[70px]" />
       <motion.div
         aria-hidden="true"
         className="absolute inset-[6%] rounded-full border border-dashed border-brand/40"
         animate={reduce ? undefined : { rotate: 360 }}
         transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
       />
-      <div aria-hidden="true" className="absolute inset-[18%] rounded-full border border-white/10" />
+      <div aria-hidden="true" className="absolute inset-[18%] rounded-full border border-line" />
       <AnimatePresence mode="wait">
         <motion.div
           key={p.key}
@@ -254,7 +249,7 @@ function DeviceStage({ p, reduce }) {
           <motion.img
             src={p.img}
             alt={p.title}
-            className="size-full rounded-[28px] object-cover shadow-[0_40px_60px_-20px_rgba(0,0,0,.9)] ring-1 ring-white/15"
+            className="size-full rounded-[28px] object-cover shadow-[0_40px_60px_-24px_rgba(10,26,47,.55)] ring-1 ring-line"
             animate={reduce ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -267,7 +262,7 @@ function DeviceStage({ p, reduce }) {
           initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 + i * 0.15, duration: 0.5 }}
-          className={`absolute ${SPOTS[i]} flex items-center gap-2 rounded-full bg-[#0b1626]/85 px-3 py-1.5 text-[12.5px] font-semibold text-white shadow-lg ring-1 ring-white/15 backdrop-blur-md`}
+          className={`absolute ${SPOTS[i]} flex items-center gap-2 rounded-full bg-panel/90 px-3 py-1.5 text-[12.5px] font-semibold text-ink shadow-[0_10px_24px_-12px_rgba(10,26,47,.45)] ring-1 ring-line backdrop-blur-md`}
         >
           <span className="grid size-4 place-items-center rounded-full bg-brand text-white">
             <LuCheck aria-hidden="true" className="size-2.5" />
@@ -304,31 +299,27 @@ function ProductsAI() {
   const p = products[active];
 
   return (
-    <section ref={ref} className="theme-dark relative overflow-hidden bg-night-2 py-16 sm:py-24 lg:py-28">
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(70%_60%_at_50%_40%,#000,transparent)]" />
-      <div aria-hidden="true" className="absolute -left-40 top-0 size-[520px] rounded-full bg-brand/15 blur-[120px]" />
-      <Container className="relative">
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
-          <div>
-            <p className="flex items-center gap-2.5 text-[14px] font-semibold text-brand-deep">
-              <span aria-hidden="true" className="size-2 rotate-45 rounded-[2px] bg-brand" />
-              Sedulous products & AI
-            </p>
-            <FillText
-              text="Hardware and AI, engineered around your operations"
-              className="mt-5 max-w-2xl text-[2rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[2.6rem]"
-            />
-          </div>
-          <p className="max-w-md text-[16.5px] leading-7 text-slate lg:justify-self-end">
+    <section ref={ref} className="relative overflow-hidden border-y border-line bg-soft py-20 sm:py-24 lg:py-28">
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(color-mix(in_srgb,var(--color-ink)_5%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_srgb,var(--color-ink)_5%,transparent)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(70%_60%_at_70%_40%,#000,transparent)]" />
+      <div aria-hidden="true" className="absolute -right-40 top-10 size-[520px] rounded-full bg-brand/10 blur-[120px]" />
+      <Container className="relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16" >
+        {/* left: heading, intro, product tabs and actions */}
+        <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          <p className="flex items-center gap-2.5 text-[14px] font-semibold text-brand-deep">
+            <span aria-hidden="true" className="size-2 rotate-45 rounded-[2px] bg-brand" />
+            Sedulous products & AI
+          </p>
+          <FillText
+            text="Hardware and AI, engineered around your operations"
+            className="mt-5 max-w-xl text-[2rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[2.6rem]"
+          />
+          <p className="mt-5 max-w-lg text-[16.5px] leading-7 text-slate">
             We design the devices, write the software around them and add AI where it genuinely helps — so data from
             the field turns into decisions.
           </p>
-        </div>
 
-        <div className="mt-12" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          {/* product tabs */}
-          <div role="tablist" aria-label="Sedulous products" className="grid gap-3 sm:grid-cols-3">
-            {products.map(({ key, icon: Icon, title }, i) => {
+          <div role="tablist" aria-label="Sedulous products" aria-orientation="vertical" className="mt-9 space-y-3">
+            {products.map(({ key, icon: Icon, title, tagline }, i) => {
               const on = i === active;
               return (
                 <button
@@ -337,14 +328,19 @@ function ProductsAI() {
                   role="tab"
                   aria-selected={on}
                   onClick={() => pick(i)}
-                  className={`relative flex items-center gap-3 overflow-hidden rounded-2xl px-4 py-3.5 text-left ring-1 transition-colors duration-300 ${
-                    on ? "bg-white/[.08] ring-brand/60" : "bg-white/[.03] ring-white/10 hover:bg-white/[.06]"
+                  className={`group relative flex w-full items-start gap-4 overflow-hidden rounded-2xl border p-4 text-left transition-all duration-500 sm:p-5 ${
+                    on
+                      ? "border-brand/50 bg-panel shadow-[0_18px_40px_-24px_rgba(18,176,230,.7)]"
+                      : "border-line bg-panel/40 hover:border-brand/30 hover:bg-panel"
                   }`}
                 >
-                  <span className={`grid size-10 shrink-0 place-items-center rounded-xl transition-colors ${on ? "bg-brand text-white" : "bg-white/10 text-brand"}`}>
+                  <span className={`grid size-11 shrink-0 place-items-center rounded-xl transition-all duration-500 ${on ? "bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] text-white shadow-[0_10px_22px_-8px_rgba(18,176,230,.9)]" : "bg-brand-soft text-brand-deep group-hover:-rotate-6"}`}>
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
-                  <span className={`text-[15.5px] font-semibold ${on ? "text-white" : "text-white/70"}`}>{title}</span>
+                  <span>
+                    <span className={`block text-[16px] font-semibold transition-colors ${on ? "text-ink" : "text-ink/75"}`}>{title}</span>
+                    <span className="mt-1 block text-[14.5px] leading-6 text-slate">{tagline}</span>
+                  </span>
                   {on && !reduce && (
                     <motion.span aria-hidden="true" style={{ scaleX: progress }} className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand" />
                   )}
@@ -353,38 +349,39 @@ function ProductsAI() {
             })}
           </div>
 
-          {/* stage: device on the left, live console on the right */}
-          <div role="tabpanel" className="mt-6 grid items-center gap-10 rounded-[24px] bg-white/[.03] p-6 ring-1 ring-white/10 sm:p-10 lg:grid-cols-2 lg:gap-14">
-            <DeviceStage p={p} reduce={reduce} />
-            {/* every product's panel sits in the same grid cell (hidden) so the box is always as
-                tall as the tallest one, and switching tabs never moves the page below */}
-            <div className="grid">
-              {products.map((x) => (
-                <div key={x.key} aria-hidden="true" className="pointer-events-none invisible [grid-area:1/1]">
-                  <ProductPanel p={x} reduce sizer />
-                </div>
-              ))}
-              <div className="[grid-area:1/1]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={p.key}
-                    initial={reduce ? false : { opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -12 }}
-                    transition={{ duration: 0.45 }}
-                  >
-                    <ProductPanel p={p} reduce={reduce} />
-                  </motion.div>
-                </AnimatePresence>
+          <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+            <Button to="/contact" arrow shine>
+              Book a product demo
+            </Button>
+            <Button to="/services/iot-development" variant="outline">
+              Discover IoT solutions
+            </Button>
+          </div>
+        </div>
+
+        {/* right: the device showcase and its live console */}
+        <div role="tabpanel" aria-label={p.title} className="card rounded-[28px] p-5 sm:p-8" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+          <DeviceStage p={p} reduce={reduce} />
+          {/* every console sits in the same grid cell (hidden) so the card is always as tall as the
+              tallest one, and switching products never moves the page below */}
+          <div className="mt-4 grid">
+            {products.map((x) => (
+              <div key={x.key} aria-hidden="true" className="pointer-events-none invisible [grid-area:1/1]">
+                <ProductPanel p={x} reduce sizer />
               </div>
-              <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
-                <Button to="/contact" variant="light" arrow>
-                  Book a product demo
-                </Button>
-                <Button to="/services/iot-development" variant="on-photo">
-                  Discover IoT solutions
-                </Button>
-              </div>
+            ))}
+            <div className="[grid-area:1/1]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={p.key}
+                  initial={reduce ? false : { opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  <ProductPanel p={p} reduce={reduce} />
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
         </div>

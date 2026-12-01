@@ -75,19 +75,7 @@ function Hub({ active, onPick, reduce }) {
           ))}
         <div className="relative grid size-full place-items-center rounded-full border border-line bg-panel shadow-[0_24px_60px_-20px_rgba(18,176,230,.55)]">
           <div className="flex flex-col items-center px-3 text-center">
-            <MorphParticles icons={reasons.map((r) => r.icon)} active={active} className="size-[96px] sm:size-[124px]" />
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={active}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.3 }}
-                className="mt-0.5 text-[11.5px] font-semibold leading-tight text-brand-deep sm:text-[13px]"
-              >
-                {reasons[active].tag}
-              </motion.span>
-            </AnimatePresence>
+            <MorphParticles icons={reasons.map((r) => r.icon)} active={active} className="size-[104px] sm:size-[136px]" />
           </div>
         </div>
       </div>
@@ -142,7 +130,7 @@ function WhyChooseUs() {
   };
 
   return (
-    <section ref={ref} className="theme-dark relative overflow-hidden border-y border-line bg-night-2 py-20 sm:py-28 lg:py-32">
+    <section ref={ref} className="relative overflow-hidden border-y border-line bg-night-2 py-20 sm:py-28 lg:py-32">
       <div aria-hidden="true" className="dots absolute inset-0 [mask-image:radial-gradient(60%_50%_at_50%_0%,#000,transparent)]" />
       <Container className="relative">
         <SectionHeading
