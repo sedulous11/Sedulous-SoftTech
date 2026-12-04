@@ -51,7 +51,8 @@ export const services = [
     photo: "/photos/web.webp",
     title: "Web development",
     icon: "web",
-    short: "Company sites, portals and web applications built on React, Node and MongoDB.",
+    short:
+      "Company sites, portals and web applications built on React, Node and MongoDB.",
     intro:
       "We design and build custom websites and web applications that fit how your organisation actually works — from a fast marketing site to an e-commerce store or an internal portal used by thousands of staff.",
     offerings: [
@@ -72,14 +73,23 @@ export const services = [
         text: "Updates, monitoring and fixes after launch, so your site keeps running while you focus on the business.",
       },
     ],
-    stack: ["React", "Next.js", "Node.js", "Express", "MongoDB", "MySQL", "Tailwind CSS"],
+    stack: [
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "MySQL",
+      "Tailwind CSS",
+    ],
   },
   {
     slug: "mobile-app-development",
     photo: "/photos/mobile.webp",
     title: "Mobile apps",
     icon: "mobile",
-    short: "Android, iOS and cross-platform apps — including field apps for railway staff.",
+    short:
+      "Android, iOS and cross-platform apps — including field apps for railway staff.",
     intro:
       "From idea to Play Store, we build mobile apps with clean interfaces, solid backends and offline-friendly behaviour for teams working in the field.",
     offerings: [
@@ -100,14 +110,22 @@ export const services = [
         text: "Companion apps for smartwatches and fitness trackers that sync with your main product.",
       },
     ],
-    stack: ["React Native", "Flutter", "Kotlin", "Swift", "Firebase", "Node.js"],
+    stack: [
+      "React Native",
+      "Flutter",
+      "Kotlin",
+      "Swift",
+      "Firebase",
+      "Node.js",
+    ],
   },
   {
     slug: "iot-development",
     photo: "/photos/iot.webp",
     title: "IoT & sensors",
     icon: "iot",
-    short: "Sensors, devices and the software that connects them, designed by an IIT-led team.",
+    short:
+      "Sensors, devices and the software that connects them, designed by an IIT-led team.",
     intro:
       "We design sensors and connected devices and write the software around them — so readings from the field reach a dashboard your team can act on.",
     offerings: [
@@ -135,7 +153,8 @@ export const services = [
     photo: "/photos/ai.webp",
     title: "AI & machine learning",
     icon: "ai",
-    short: "Prediction, computer vision, chatbots and language tools trained on your data.",
+    short:
+      "Prediction, computer vision, chatbots and language tools trained on your data.",
     intro:
       "We build AI that solves a specific problem in your operations — forecasting demand, reading documents, recognising faces at a gate or answering customer questions.",
     offerings: [
@@ -163,7 +182,8 @@ export const services = [
     photo: "/photos/data.webp",
     title: "Data & analytics",
     icon: "data",
-    short: "Dashboards, BI and data engineering that make large datasets easy to read.",
+    short:
+      "Dashboards, BI and data engineering that make large datasets easy to read.",
     intro:
       "Our IIT-trained team, with experience at Microsoft and IBM, helps you collect, clean and visualise your data so decisions are based on numbers, not guesswork.",
     offerings: [
@@ -194,13 +214,23 @@ export const devices = [
     title: "Biometric attendance terminal",
     photo: "/photos/device-biometric.webp",
     text: "A rugged fingerprint and face terminal with a touch screen. Connects to our attendance app and supervisor panel, so salary and reports are calculated automatically.",
-    features: ["Fingerprint, face and RFID card", "IN/OUT with time and location", "Daily and monthly reports", "Automatic salary calculation"],
+    features: [
+      "Fingerprint, face and RFID card",
+      "IN/OUT with time and location",
+      "Daily and monthly reports",
+      "Automatic salary calculation",
+    ],
   },
   {
     title: "Gas leak detector",
     photo: "/photos/device-gas.webp",
     text: "A wall-mounted gas detection unit designed by our engineers. It sounds a local alarm and reports readings to a web dashboard.",
-    features: ["Continuous gas monitoring", "Audible and visual alarm", "Readings sent to the dashboard", "Designed and built in-house"],
+    features: [
+      "Continuous gas monitoring",
+      "Audible and visual alarm",
+      "Readings sent to the dashboard",
+      "Designed and built in-house",
+    ],
   },
 ];
 
@@ -219,12 +249,12 @@ export const team = [
     photo: "/team/ravi-shankar.webp",
   },
   { name: "Karan Kishore", role: "", photo: "/team/karan-kishore.webp" },
-  { name: "Shital Pratap", role: "", photo: "/team/shital-pratap.webp" },
+  // { name: "Shital Pratap", role: "", photo: "/team/shital-pratap.webp" },
   { name: "Sunil Kumar", role: "", photo: "/team/sunil-kumar.webp" },
   { name: "Amit Thakur", role: "", photo: "/team/amit-thakur.webp" },
   { name: "Avinash", role: "", photo: "/team/avinash.webp" },
   { name: "Deepak Tiwari", role: "", photo: "/team/deepak-tiwari.webp" },
-  { name: "Irfan Siddiqui", role: "", photo: "/team/irfan-siddiqui.webp" },
+  // { name: "Irfan Siddiqui", role: "", photo: "/team/irfan-siddiqui.webp" },
 ];
 
 export const products = [
@@ -278,7 +308,11 @@ export const industries = [
 export const projects = [
   {
     slug: "pric",
-    highlights: ["Web + Android", "Specialist clinic", "Patient records & reports"],
+    highlights: [
+      "Web + Android",
+      "Specialist clinic",
+      "Patient records & reports",
+    ],
     title: "PRIC clinic system",
     client: "Punjab Rheumatology & Immunology Centre",
     category: "Healthcare",
@@ -290,7 +324,11 @@ export const projects = [
   },
   {
     slug: "sac-samastipur",
-    highlights: ["Android app", "Railway division staff", "Secure login & workflows"],
+    highlights: [
+      "Android app",
+      "Railway division staff",
+      "Secure login & workflows",
+    ],
     title: "SAC app",
     client: "East Central Railway, Samastipur Division",
     category: "Railways",
@@ -318,12 +356,19 @@ export const projects = [
     category: "Workforce",
     text: "QR-based verification: staff scan or enter an ID to confirm identity and records in seconds, with OTP login.",
     tags: ["Android", "QR", "OTP"],
-    screens: ["/work/screen-crosscheck.webp", "/work/screen-crosscheck_scan.webp"],
+    screens: [
+      "/work/screen-crosscheck.webp",
+      "/work/screen-crosscheck_scan.webp",
+    ],
     palette: "brand",
   },
   {
     slug: "biometric",
-    highlights: ["IoT + Android + Web", "Contract workforce", "Automated salary reports"],
+    highlights: [
+      "IoT + Android + Web",
+      "Contract workforce",
+      "Automated salary reports",
+    ],
     title: "Biometric attendance",
     client: "Manpower and contractor teams",
     category: "Workforce",
@@ -377,19 +422,61 @@ export const faqs = [
 ];
 
 export const jobs = [
-  { title: "MERN Stack Developer", team: "Engineering", location: "Noida", type: "Full time" },
-  { title: "React.js Developer", team: "Engineering", location: "Noida", type: "Full time" },
-  { title: "Node.js Developer", team: "Engineering", location: "Noida", type: "Full time" },
-  { title: "AI/ML Developer", team: "AI", location: "Noida", type: "Full time" },
-  { title: "UI/UX Designer", team: "Design", location: "Noida", type: "Full time" },
-  { title: "Business Development Executive", team: "Sales", location: "Noida", type: "Full time" },
+  {
+    title: "MERN Stack Developer",
+    team: "Engineering",
+    location: "Noida",
+    type: "Full time",
+  },
+  {
+    title: "React.js Developer",
+    team: "Engineering",
+    location: "Noida",
+    type: "Full time",
+  },
+  {
+    title: "Node.js Developer",
+    team: "Engineering",
+    location: "Noida",
+    type: "Full time",
+  },
+  {
+    title: "AI/ML Developer",
+    team: "AI",
+    location: "Noida",
+    type: "Full time",
+  },
+  {
+    title: "UI/UX Designer",
+    team: "Design",
+    location: "Noida",
+    type: "Full time",
+  },
+  {
+    title: "Business Development Executive",
+    team: "Sales",
+    location: "Noida",
+    type: "Full time",
+  },
 ];
 
 export const perks = [
-  { title: "Real projects from day one", text: "Work on systems used by railways, hospitals and businesses — not practice tasks." },
-  { title: "Learn across the stack", text: "Web, mobile, IoT hardware and AI all happen under one roof." },
-  { title: "Mentorship", text: "Work alongside IIT-trained engineers who review your code and help you grow." },
-  { title: "Ownership", text: "Take responsibility for features end to end and see your work in the field." },
+  {
+    title: "Real projects from day one",
+    text: "Work on systems used by railways, hospitals and businesses — not practice tasks.",
+  },
+  {
+    title: "Learn across the stack",
+    text: "Web, mobile, IoT hardware and AI all happen under one roof.",
+  },
+  {
+    title: "Mentorship",
+    text: "Work alongside IIT-trained engineers who review your code and help you grow.",
+  },
+  {
+    title: "Ownership",
+    text: "Take responsibility for features end to end and see your work in the field.",
+  },
 ];
 
 export const posts = [
