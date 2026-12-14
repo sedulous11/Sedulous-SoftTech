@@ -5,15 +5,49 @@ import PageHeader from "../components/PageHeader";
 import SectionHeading from "../components/SectionHeading";
 import CaseTile from "../components/CaseTile";
 import PageBook from "../components/PageBook";
-import Testimonials from "../components/Testimonials";
-import { testimonials } from "../data/extra";
 import { ScreensArt } from "../components/art/LineArt";
 import { Phone } from "../components/Devices";
 import { projects } from "../data/site";
 import Seo from "../components/Seo";
+import Counter from "../components/Counter";
+import WorkGallery from "../components/WorkGallery";
+import Testimonials from "../components/Testimonials";
+import Awards from "../components/Awards";
+import { testimonials, awards } from "../data/extra";
+import { Reveal } from "../components/Reveal";
 
 const filters = ["All", ...new Set(projects.map((p) => p.category))];
 const count = (f) => (f === "All" ? projects.length : projects.filter((p) => p.category === f).length);
+
+/* Facts worked out from the project list itself, so they stay true as projects are added */
+const facts = [
+  { value: String(projects.length), label: "Systems shipped and in daily use" },
+  { value: String(filters.length - 1), label: "Sectors: " + filters.slice(1).join(", ") },
+  { value: String(projects.filter((p) => p.tags.includes("Android")).length), label: "Come with an Android app for field staff" },
+  { value: String(projects.filter((p) => p.category === "Railways").length), label: "Built for Indian Railways divisions" },
+];
+
+function WorkFacts() {
+  return (
+    <section aria-label="Our work in numbers" className="border-b border-line bg-night-2">
+      <Container>
+        <ul className="grid grid-cols-2 lg:grid-cols-4">
+          {facts.map((f, i) => (
+            <Reveal
+              as="li"
+              key={f.label}
+              delay={i * 0.1}
+              className={`flex items-center gap-4 py-7 sm:py-9 ${i % 2 ? "pl-5 sm:pl-8" : "pr-5 sm:pr-8"} ${i ? "lg:border-l lg:border-line lg:pl-8" : ""} ${i % 2 ? "border-l border-line" : ""} ${i > 1 ? "border-t border-line lg:border-t-0" : ""}`}
+            >
+              <Counter value={f.value} className="font-display text-[2.6rem] font-semibold leading-none text-brand-deep sm:text-[3.2rem]" />
+              <span className="text-[13.5px] font-medium leading-snug text-slate sm:text-[14.5px]">{f.label}</span>
+            </Reveal>
+          ))}
+        </ul>
+      </Container>
+    </section>
+  );
+}
 
 /* Header panel: a fan of real app screens */
 function ScreenFan() {
@@ -55,6 +89,7 @@ function Portfolio() {
         intro="Apps and systems we've designed and shipped for railway divisions, clinics and workforce teams."
         aside={<ScreenFan />}
       />
+      <WorkFacts />
       <section className="py-16 sm:py-24 lg:py-28">
         <Container>
           <div className="grid items-end gap-8 md:grid-cols-[1fr_280px]">
@@ -63,7 +98,7 @@ function Portfolio() {
           </div>
           <div className="mt-8">
             <LayoutGroup>
-              <div role="group" aria-label="Filter projects by sector" className="inline-flex flex-wrap gap-1.5 rounded-[22px] border border-line bg-panel p-1.5 sm:rounded-full shadow-[0_10px_30px_-18px_rgba(10,26,47,.35)]">
+              <div role="group" aria-label="Filter projects by sector" className="inline-flex flex-wrap gap-1.5 rounded-[22px] border border-line bg-panel p-1.5 sm:rounded-full shadow-[0_10px_30px_-18px_rgba(21,21,21,.35)]">
                 {filters.map((f) => {
                   const on = filter === f;
                   return (
@@ -78,7 +113,7 @@ function Portfolio() {
                         <motion.span
                           layoutId="work-filter"
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] shadow-[0_8px_20px_-8px_rgba(18,176,230,.9)]"
+                          className="absolute inset-0 rounded-full bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] shadow-[0_8px_20px_-8px_rgba(22,88,216,.9)]"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
                         />
                       )}
@@ -104,8 +139,19 @@ function Portfolio() {
           </div>
         </Container>
       </section>
-      {/* client testimonials (shows once real quotes are added in data/extra.js) */}
-      <Testimonials items={testimonials} kicker="Client testimonials" title="What our clients say" />
+      {/* interactive gallery of real screens and devices */}
+      <section className="border-t border-line py-16 sm:py-24 lg:py-28">
+        <Container>
+          <SectionHeading kicker="Project gallery" title="Inside the apps we've shipped" intro="Real screens and devices from our projects. Point at one to look closer, or filter by type." />
+          <div className="mt-10 sm:mt-12">
+            <WorkGallery />
+          </div>
+        </Container>
+      </section>
+      {/* client testimonials (also on About) */}
+      <Testimonials items={testimonials} kicker="Client testimonials" title="Clients on working with us" />
+      {/* awards, certifications and partnerships: appears once real entries are added in data/extra.js */}
+      <Awards items={awards} />
       {/* call to action: the footer card */}
     </>
   );

@@ -62,7 +62,6 @@ function TechStack() {
     <section className="overflow-hidden border-y border-line bg-night-2 py-16 sm:py-24 lg:py-28">
       <Container>
         <SectionHeading
-          center
           kicker="Technologies"
           title="Built with modern, scalable technologies"
           intro="Proven tools chosen for reliability, speed and easy long-term maintenance."
@@ -76,7 +75,7 @@ function TechStack() {
               aria-selected={tab === n}
               onClick={() => setTab(n)}
               className={`shrink-0 rounded-xl border px-5 py-2.5 text-[15px] font-semibold transition-all duration-300 ${
-                tab === n ? "border-brand bg-brand text-white shadow-[0_10px_20px_-10px_rgba(18,176,230,.9)]" : "border-line bg-panel text-slate hover:border-brand/50 hover:text-ink"
+                tab === n ? "border-brand bg-brand text-white shadow-[0_10px_20px_-10px_rgba(22,88,216,.9)]" : "border-line bg-panel text-slate hover:border-brand/50 hover:text-ink"
               }`}
             >
               {n}

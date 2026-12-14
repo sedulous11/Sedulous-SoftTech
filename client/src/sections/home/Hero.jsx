@@ -47,12 +47,12 @@ function RollingPhrase({ reduce }) {
   }, [reduce]);
   const first = phrases[0].split(" ");
   return (
-    <span className="relative inline-grid whitespace-nowrap text-brand [perspective:600px]">
+    <span className="relative inline-grid whitespace-nowrap [perspective:600px]">
       <span aria-hidden="true" className="invisible col-start-1 row-start-1">{phrases[i]}</span>
       <AnimatePresence mode="popLayout" initial={false}>
         <motion.span
           key={i}
-          className="col-start-1 row-start-1 origin-bottom"
+          className="col-start-1 row-start-1 origin-bottom text-[#9cbcf6]"
           initial={{ y: "70%", rotateX: -80, opacity: 0 }}
           animate={{ y: "0%", rotateX: 0, opacity: 1 }}
           exit={{ y: "-60%", rotateX: 70, opacity: 0 }}
@@ -68,7 +68,7 @@ function RollingPhrase({ reduce }) {
             : phrases[i]}
         </motion.span>
       </AnimatePresence>
-      <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-brand/70">
+      <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="absolute -bottom-2 left-0 h-3 w-full text-[#9cbcf6]/70">
         <motion.path
           d="M2 9 C 80 2, 200 2, 298 7"
           fill="none"
@@ -115,19 +115,11 @@ function Hero() {
       </AnimatePresence>
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.88)_0%,rgba(0,0,0,.55)_50%,rgba(0,0,0,.25)_100%)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night to-transparent" />
-      <div aria-hidden="true" className="infinite-grid" />
       <Grain />
       {/* soft light beam from the top-left corner */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[140%] w-[420px] rotate-[28deg] bg-[linear-gradient(180deg,rgba(18,176,230,.38),rgba(18,176,230,0)_70%)] blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 h-[140%] w-[420px] rotate-[28deg] bg-[linear-gradient(180deg,rgba(22,88,216,.38),rgba(22,88,216,0)_70%)] blur-3xl" />
       <Container className="relative grid w-full gap-12 pb-16 pt-40 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:pb-20">
         <div>
-          <motion.p {...rise(0.05)} className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#22c55e]/30 bg-[#22c55e]/10 px-3.5 py-1.5 text-[13px] font-semibold text-[#4ade80] backdrop-blur">
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#22c55e] opacity-70" />
-              <span className="relative inline-flex size-2 rounded-full bg-[#22c55e]" />
-            </span>
-            Now taking new projects
-          </motion.p>
           {/* kinetic headline: each word rises out of a mask, then the underline draws */}
           <h1 aria-label="Engineering the systems India runs on" className="max-w-3xl text-[2.4rem] font-semibold leading-[1.1] tracking-[-0.03em] text-white sm:text-[3.4rem] lg:text-[3.9rem]">
             {headline.map((w, n) => (
@@ -143,10 +135,10 @@ function Hero() {
             running in the field.
           </motion.p>
           <motion.div {...rise(0.4)} className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
-            <Button to="/contact" arrow magnetic shine>
+            <Button to="/contact" arrow shine>
               Consult our engineering team
             </Button>
-            <Button to="/portfolio" variant="on-photo" magnetic>
+            <Button to="/portfolio" variant="on-photo">
               See our work
             </Button>
           </motion.div>

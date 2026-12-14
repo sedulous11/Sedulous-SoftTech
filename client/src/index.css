@@ -2,7 +2,8 @@
 
 /*
   Sedulous SoftTech — calm corporate theme
-  Two colours only: navy (ink) and the logo cyan (brand).
+  Palette: chalk white 60% (backgrounds), Oxford navy 30% (headings, dark bands, footer, navy pills),
+  cobalt blue 10% (buttons, links, highlights). Fonts: Playfair Display headings, Montserrat body.
   ink        headings, dark bands, footer
   slate      body text
   soft       pale section background
@@ -11,26 +12,30 @@
   brand-deep readable cyan for links/text on white
 */
 @theme {
-  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
 
   /* every transition-* utility without its own duration/ease uses this soft ease-out */
   --default-transition-duration: 350ms;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* dark theme, modelled on the reference sites */
-  --color-night: #060a12;
-  --color-night-2: #0a1020;
-  --color-panel: #0e1526;
-  --color-panel-2: #141d31;
-  --color-soft: #080d18;
-  --color-line: #1e2a40;
-  --color-ink: #ffffff;
-  --color-slate: #9aa6ba;
-  --color-brand: #12b0e6;
-  --color-brand-2: #0b93c4;
-  --color-brand-deep: #4cc6f0;
-  --color-brand-soft: #0c2433;
+  --color-night: #091428;
+  --color-night-2: #0c1a34;
+  --color-panel: #182845;
+  --color-panel-2: #24334e;
+  --color-soft: #0a172e;
+  --color-line: #35435c;
+  --color-ink: #f8f8f6;
+  --color-slate: #a9afbd;
+  --color-brand: #2a6ae6;
+  --color-brand-2: #1658d8;
+  --color-brand-deep: #8db0f4;
+  --color-brand-soft: #16213a;
+  --color-cyan: #22c3ee;
+  --color-violet: #7c5cff;
+  --color-accent: #1658d8;
+  --color-accent-deep: #8db0f4;
 
   --animate-kenburns: kenburns 24s ease-out both;
 }
@@ -52,30 +57,24 @@
 @media (prefers-color-scheme: light) {
   :root {
     /* navy-tinted light palette: headings in brand navy, cool blue-white bands */
-    --color-night: #ffffff;
-    --color-night-2: #eaf3fa;
-    --color-panel: #ffffff;
-    --color-panel-2: #f0f5f9;
-    --color-soft: #f5f9fc;
-    --color-line: #d9e3ed;
-    --color-ink: #0a1a2f;
-    --color-slate: #4a5a70;
-    --color-brand-deep: #0782b0;
-    --color-brand-soft: #e0f4fb;
+    --color-night: #f8f8f6;
+    --color-night-2: #efefeb;
+    --color-panel: #fcfcfb;
+    --color-panel-2: #f2f2ef;
+    --color-soft: #f2f2ef;
+    --color-line: #e3e3de;
+    --color-ink: #0e1f3d;
+    --color-slate: #52555c;
+    --color-brand: #1658d8;
+    --color-brand-2: #0f47b8;
+    --color-brand-deep: #1658d8;
+    --color-brand-soft: #e5edfc;
+    --color-accent-deep: #c2410c;
   }
 
   /* tinted sections get a soft cyan wash and a faint grid so they read as bands */
-  section.bg-night-2,
-  section.bg-soft {
-    background-image:
-      radial-gradient(55% 45% at 85% 0%, rgba(18, 176, 230, 0.16), transparent 70%),
-      radial-gradient(45% 40% at 0% 100%, rgba(18, 176, 230, 0.1), transparent 70%);
-  }
 
   /* white sections get a very light glow at the top so they aren't flat */
-  #main section:not(.bg-night-2):not(.bg-soft):not(.theme-dark):not(.bg-panel) {
-    background-image: radial-gradient(60% 30% at 50% 0%, rgba(18, 176, 230, 0.07), transparent 70%);
-  }
 
   html {
     color-scheme: light;
@@ -84,27 +83,30 @@
   /* layered navy shadow so cards lift off the page */
   .card {
     box-shadow:
-      0 1px 2px rgba(10, 26, 47, 0.05),
-      0 22px 48px -24px rgba(10, 26, 47, 0.34);
+      0 1px 2px rgba(21, 21, 21, 0.05),
+      0 18px 40px -24px rgba(21, 21, 21, 0.18);
   }
   .card:hover {
     box-shadow:
-      0 1px 2px rgba(10, 26, 47, 0.06),
-      0 28px 56px -28px rgba(7, 130, 176, 0.4);
+      0 1px 2px rgba(21, 21, 21, 0.06),
+      0 30px 60px -28px rgba(22, 88, 216, 0.28);
   }
 }
 
 .theme-dark {
-  --color-night: #060a12;
-  --color-night-2: #0a1020;
-  --color-panel: #0e1526;
-  --color-panel-2: #141d31;
-  --color-soft: #080d18;
-  --color-line: #1e2a40;
-  --color-ink: #ffffff;
-  --color-slate: #9aa6ba;
-  --color-brand-deep: #4cc6f0;
-  --color-brand-soft: #0c2433;
+  --color-night: #091428;
+  --color-night-2: #0c1a34;
+  --color-panel: #182845;
+  --color-panel-2: #24334e;
+  --color-soft: #0a172e;
+  --color-line: #35435c;
+  --color-ink: #f8f8f6;
+  --color-slate: #a9afbd;
+  --color-brand: #2a6ae6;
+  --color-brand-2: #1658d8;
+  --color-brand-deep: #8db0f4;
+  --color-brand-soft: #16213a;
+  --color-accent-deep: #8db0f4;
   color-scheme: dark;
 }
 
@@ -121,11 +123,17 @@
   }
 
   h1,
-  h2,
-  h3,
-  h4 {
+  h2 {
     @apply font-display text-ink;
     letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* card titles in Montserrat; the big headings stay Playfair Display */
+  h3,
+  h4 {
+    @apply font-sans text-ink;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
@@ -147,6 +155,11 @@
   ::selection {
     background: var(--color-brand);
     color: white;
+  }
+
+  /* slim scrollbar in the brand gradient */
+  html {
+    scrollbar-color: var(--color-brand) transparent;
   }
 }
 
@@ -173,7 +186,7 @@
   }
 
   .glass-dark {
-    background: rgba(10, 37, 64, 0.35);
+    background: rgba(12, 26, 52, 0.35);
     border: 1px solid rgba(255, 255, 255, 0.16);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
@@ -223,7 +236,7 @@
   animation: marquee 38s linear infinite;
 }
 
-.marquee-wrap:hover .marquee {
+.marquee-wrap[data-paused] .marquee {
   animation-play-state: paused;
 }
 
@@ -347,7 +360,7 @@
   animation: marquee 38s linear infinite reverse;
 }
 
-.marquee-wrap:hover .marquee-reverse {
+.marquee-wrap[data-paused] .marquee-reverse {
   animation-play-state: paused;
 }
 
@@ -402,9 +415,9 @@
   inset: -40% -20%;
   pointer-events: none;
   background:
-    radial-gradient(40% 18% at 30% 55%, rgba(18, 176, 230, 0.55), transparent 70%),
-    radial-gradient(30% 12% at 65% 45%, rgba(127, 220, 255, 0.4), transparent 70%),
-    radial-gradient(45% 14% at 50% 65%, rgba(10, 127, 176, 0.5), transparent 70%);
+    radial-gradient(40% 18% at 30% 55%, rgba(22, 88, 216, 0.55), transparent 70%),
+    radial-gradient(30% 12% at 65% 45%, rgba(126, 166, 238, 0.4), transparent 70%),
+    radial-gradient(45% 14% at 50% 65%, rgba(22, 88, 216, 0.5), transparent 70%);
   filter: blur(28px);
   animation: aurora 14s ease-in-out infinite alternate;
 }
@@ -464,23 +477,23 @@
 /* ---------- v29: blog 3D glass deck ---------- */
 .deck-panel {
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(10, 20, 36, 0.55);
+  background: rgba(12, 26, 52, 0.55);
   box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition: box-shadow 0.5s ease, border-color 0.5s ease, filter 0.5s ease;
 }
 .deck-panel.is-focused {
-  border-color: rgba(18, 176, 230, 0.5);
-  box-shadow: 0 0 0 1px rgba(18, 176, 230, 0.15), 0 0 50px -10px rgba(18, 176, 230, 0.5), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+  border-color: rgba(22, 88, 216, 0.5);
+  box-shadow: 0 0 0 1px rgba(22, 88, 216, 0.15), 0 0 50px -10px rgba(22, 88, 216, 0.5), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
 }
 .deck-panel:hover {
-  border-color: rgba(18, 176, 230, 0.75);
-  box-shadow: 0 0 0 1px rgba(18, 176, 230, 0.3), 0 0 60px -8px rgba(18, 176, 230, 0.6), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
+  border-color: rgba(22, 88, 216, 0.75);
+  box-shadow: 0 0 0 1px rgba(22, 88, 216, 0.3), 0 0 60px -8px rgba(22, 88, 216, 0.55), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
   filter: brightness(1.08);
 }
 .deck-glass {
   background:
     linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 28%, transparent 45%),
-    linear-gradient(to top, rgba(5, 12, 24, 0.35), transparent 40%);
+    linear-gradient(to top, rgba(9, 20, 40, 0.35), transparent 40%);
   pointer-events: none;
   overflow: hidden;
 }
@@ -502,4 +515,17 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .deck-glass::after { animation: none; }
+}
+
+/* ---- Royal: flat colour helpers (kept as class names so markup stays the same) ---- */
+.grad-bar {
+  background: var(--color-brand);
+}
+.btn-grad {
+  background: var(--color-brand);
+  transition: background-color 0.35s, box-shadow 0.35s, transform 0.35s;
+}
+.btn-grad:hover {
+  background: var(--color-brand-2);
+  box-shadow: 0 14px 28px -14px rgba(22, 88, 216, 0.55);
 }

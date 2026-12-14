@@ -48,16 +48,16 @@ function PhotoCard({ item }) {
       className="theme-dark group relative flex h-full min-h-[200px] flex-col justify-end overflow-hidden rounded-[20px] p-6 ring-1 ring-line"
     >
       <img src={photo} alt="" loading="lazy" className="absolute inset-0 size-full scale-[1.08] object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.16]" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,12,24,.05)_0%,rgba(5,12,24,.55)_45%,rgba(5,12,24,.94)_100%)]" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(120deg,rgba(18,176,230,.35),transparent_55%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,20,40,.05)_0%,rgba(9,20,40,.55)_45%,rgba(9,20,40,.94)_100%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(120deg,rgba(22,88,216,.35),transparent_55%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
       {stat && (
         <span className="absolute left-6 top-6 rounded-full bg-[#fff]/15 px-3 py-1 text-[12.5px] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">{stat}</span>
       )}
-      <span className="absolute right-6 top-6 grid size-10 place-items-center rounded-full bg-[#fff] text-[#0a1424] transition-all duration-500 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
+      <span className="absolute right-6 top-6 grid size-10 place-items-center rounded-full bg-[#fff] text-[#0c1a34] transition-all duration-500 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
         <LuArrowUpRight aria-hidden="true" className="size-5" />
       </span>
       <div className="relative">
-        <span className={`grid place-items-center rounded-xl bg-brand text-white shadow-[0_10px_24px_-8px_rgba(18,176,230,.9)] ${big ? "size-14" : "size-11"}`}>
+        <span className={`grid place-items-center rounded-xl bg-brand text-white shadow-[0_10px_24px_-8px_rgba(22,88,216,.9)] ${big ? "size-14" : "size-11"}`}>
           <Icon aria-hidden="true" className={big ? "size-7" : "size-5"} />
         </span>
         <h3 className={`mt-4 font-semibold tracking-[-0.02em] text-white ${big ? "text-[1.9rem]" : "text-[1.25rem]"}`}>{name}</h3>

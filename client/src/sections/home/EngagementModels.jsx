@@ -40,7 +40,7 @@ function ModelCard({ m }) {
     <Tilt className="h-full" max={5}>
       <div
         className={`card group relative flex h-full flex-col rounded-[18px] border p-8 [@media(max-height:820px)]:p-6 ${
-          featured ? "theme-dark border-brand bg-[linear-gradient(160deg,#0b3a52_0%,#050c18_100%)] shadow-[0_30px_60px_-30px_rgba(18,176,230,.8)]" : "border-line bg-panel hover:border-ink/30"
+          featured ? "theme-dark border-brand bg-[linear-gradient(160deg,#0b3a52_0%,#070f1f_100%)] shadow-[0_30px_60px_-30px_rgba(22,88,216,.8)]" : "border-line bg-panel hover:border-ink/30"
         } transition-colors`}
       >
         {featured && (
@@ -70,14 +70,13 @@ function ModelCard({ m }) {
 
 const heading = (
   <SectionHeading
-    center
     kicker="Ways to work with us"
     title="Flexible engagement models"
     intro="Choose the model that fits your budget and how sure you are of the scope. You can switch later."
   />
 );
 
-const STEP = 110; // each card starts this much lower than the one before it (px)
+const STEP = 64; // each card starts this much lower than the one before it (px)
 
 function StaircaseCard({ m, i, lift }) {
   const y = useTransform(lift, (v) => v * i * STEP);
@@ -100,7 +99,7 @@ function StaircaseScroll() {
   const lift = useTransform(progress, [0, 0.8], [1, 0], { clamp: true });
   return (
     <div ref={ref} className="relative hidden lg:block" style={{ height: "190vh" }}>
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-10 pt-24">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pb-10 pt-24 [mask-image:linear-gradient(180deg,#000_88%,transparent)]">
         <Container className="w-full">
           {/* on short laptop screens the intro line is dropped so the cards fit */}
           <div className="[@media(max-height:820px)]:[&_p]:hidden">{heading}</div>

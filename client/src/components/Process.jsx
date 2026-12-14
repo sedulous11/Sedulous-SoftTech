@@ -11,7 +11,6 @@ function Process() {
     <section className="bg-soft py-20 sm:py-24 lg:py-32">
       <Container>
         <SectionHeading
-          center
           kicker="How we work"
           title="Three stages, no surprises"
           intro="You see a working demo at the end of every stage, so progress is always visible."
@@ -22,7 +21,7 @@ function Process() {
             const Icon = icons[i];
             return (
               <StaggerItem key={step.title} className="card card-lift group relative rounded-[18px] p-8 text-center">
-                <span className="relative mx-auto grid size-16 place-items-center rounded-2xl bg-brand text-white shadow-[0_14px_28px_-10px_rgba(18,165,214,.9)] transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-6 group-hover:bg-night">
+                <span className="relative mx-auto grid size-16 place-items-center rounded-2xl bg-brand text-white shadow-[0_14px_28px_-10px_rgba(22,88,216,.9)] transition-all duration-500 group-hover:-translate-y-1 group-hover:rotate-6 group-hover:bg-night">
                   <Icon aria-hidden="true" className="size-7" />
                 </span>
                 <h3 className="mt-6 text-xl font-extrabold tracking-[-0.02em]">{step.title}</h3>

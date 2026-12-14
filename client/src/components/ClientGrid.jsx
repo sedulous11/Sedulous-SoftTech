@@ -8,7 +8,7 @@ function ClientGrid({ title = "Trusted by public-sector and private organisation
   return (
     <section className="border-y border-line bg-soft py-20 sm:py-24">
       <Container>
-        <SectionHeading center kicker="Our clients" title={title} />
+        <SectionHeading kicker="Our clients" title={title} />
         <Stagger className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4" gap={0.05}>
           {clients.map((c) => (
             <StaggerItem key={c.name}>

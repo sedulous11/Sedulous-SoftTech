@@ -30,7 +30,7 @@ function StackPanel({ s }) {
   return (
     <GlassCard>
       <div className="flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-xl bg-brand text-white shadow-[0_10px_24px_-8px_rgba(18,176,230,.9)]">
+        <span className="grid size-11 place-items-center rounded-xl bg-brand text-white shadow-[0_10px_24px_-8px_rgba(22,88,216,.9)]">
           <ServiceIcon name={s.icon} className="size-5" />
         </span>
         <p className="font-display text-[1.1rem] font-semibold">Tools we use</p>
@@ -62,8 +62,8 @@ function Stage({ s, active }) {
       <div aria-hidden="true" className="absolute inset-[12%] rounded-full bg-brand/30 blur-3xl" />
       <div className="theme-dark relative size-full overflow-hidden rounded-[24px] ring-1 ring-line">
         <img src={s.photo} alt="" className="absolute inset-0 size-full scale-105 object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,12,24,.1)_30%,rgba(5,12,24,.9)_100%)]" />
-        <span className="absolute left-5 top-5 grid size-14 place-items-center rounded-2xl bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] text-white shadow-[0_14px_28px_-10px_rgba(18,176,230,.9)]">
+        <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,20,40,.1)_30%,rgba(9,20,40,.9)_100%)]" />
+        <span className="absolute left-5 top-5 grid size-14 place-items-center rounded-2xl bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] text-white shadow-[0_14px_28px_-10px_rgba(22,88,216,.9)]">
           <ServiceIcon name={s.icon} className="size-6" />
         </span>
         <div className="absolute inset-x-5 bottom-5">
@@ -74,7 +74,7 @@ function Stage({ s, active }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.35 }}
-              className="rounded-2xl bg-[#0a1424]/60 p-5 ring-1 ring-white/15 backdrop-blur-xl"
+              className="rounded-2xl bg-[#0c1a34]/60 p-5 ring-1 ring-white/15 backdrop-blur-xl"
             >
               <p className="text-[12.5px] font-semibold text-brand">Included</p>
               <p className="mt-1 font-display text-[1.25rem] font-semibold text-white">{o.title}</p>
@@ -111,7 +111,7 @@ function ServiceDetail() {
         aside={<StackPanel s={s} />}
       >
         <div className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
-          <Button to="/contact" arrow magnetic shine>
+          <Button to="/contact" arrow shine>
             Discuss your project
           </Button>
           <Button to={`/services/${s.slug}#related`} variant="on-photo">
@@ -134,18 +134,18 @@ function ServiceDetail() {
         <div aria-hidden="true" className="dots absolute inset-0 [mask-image:radial-gradient(60%_60%_at_50%_0%,#000,transparent)]" />
         <div aria-hidden="true" className="absolute -bottom-48 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-brand/15 blur-3xl" />
         <Container className="relative">
-          <SectionHeading center kicker="Technology" title="Tools we use" />
-          <Stagger key={s.slug} className="mx-auto mt-10 flex max-w-5xl flex-wrap justify-center gap-2.5 sm:mt-14 sm:gap-4" gap={0.06}>
+          <SectionHeading kicker="Technology" title="Tools we use" />
+          <Stagger key={s.slug} className="mt-10 flex flex-wrap gap-2.5 sm:mt-14 sm:gap-4" gap={0.08}>
             {s.stack.map((t, i) => (
               <StaggerItem key={t} className="w-[calc((100%-1.25rem)/3)] sm:w-auto">
                 <motion.div
                   animate={reduce ? undefined : { y: [0, -8, 0] }}
                   transition={{ duration: 4 + (i % 3) * 0.7, delay: i * 0.3, repeat: Infinity, ease: "easeInOut" }}
                   style={{ "--c": techColor(t) }}
-                  className="card group flex w-full flex-col items-center gap-2.5 rounded-[18px] px-2 py-4 sm:w-[150px] sm:gap-3 sm:px-4 sm:py-6"
+                  className="card group flex w-full flex-col items-center gap-2.5 rounded-[18px] px-2 py-4 sm:w-[168px] sm:gap-3 sm:px-4 sm:py-7"
                 >
-                  <span className="grid size-14 place-items-center rounded-2xl bg-night ring-1 ring-line transition-all duration-500 group-hover:-translate-y-1 group-hover:bg-[#fff] group-hover:shadow-[0_12px_28px_-10px_var(--c)]">
-                    <TechIcon name={t} className="size-7 text-slate transition-colors duration-500 group-hover:text-[var(--c)]" />
+                  <span className="grid size-16 place-items-center rounded-2xl bg-[#fff] ring-1 ring-line shadow-[0_10px_24px_-14px_var(--c)] transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_16px_32px_-10px_var(--c)]">
+                    <TechIcon name={t} className="size-8 text-[var(--c)] transition-transform duration-500 group-hover:scale-110" />
                   </span>
                   <span className="text-center text-[13px] font-semibold text-ink sm:text-[15px]">{t}</span>
                 </motion.div>
@@ -181,12 +181,12 @@ function ServiceDetail() {
                   className="theme-dark group relative flex h-[300px] flex-col justify-end overflow-hidden rounded-[20px] p-6 ring-1 ring-line"
                 >
                   <img src={o.photo} alt="" loading="lazy" className="absolute inset-0 size-full scale-[1.06] object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.16]" />
-                  <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,12,24,.1)_0%,rgba(5,12,24,.65)_45%,rgba(5,12,24,.95)_100%)]" />
-                  <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(120deg,rgba(18,176,230,.4),transparent_55%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-                  <span className="absolute right-5 top-5 grid size-10 place-items-center rounded-full bg-[#fff] text-[#0a1424] transition-all duration-500 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
+                  <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,20,40,.1)_0%,rgba(9,20,40,.65)_45%,rgba(9,20,40,.95)_100%)]" />
+                  <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(120deg,rgba(22,88,216,.4),transparent_55%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+                  <span className="absolute right-5 top-5 grid size-10 place-items-center rounded-full bg-[#fff] text-[#0c1a34] transition-all duration-500 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
                     <LuArrowUpRight aria-hidden="true" className="size-5" />
                   </span>
-                  <span className="relative grid size-11 place-items-center rounded-xl bg-brand text-white shadow-[0_10px_24px_-8px_rgba(18,176,230,.9)]">
+                  <span className="relative grid size-11 place-items-center rounded-xl bg-brand text-white shadow-[0_10px_24px_-8px_rgba(22,88,216,.9)]">
                     <ServiceIcon name={o.icon} className="size-5" />
                   </span>
                   <span className="relative mt-4 font-display text-xl font-semibold text-white">{o.title}</span>

@@ -246,7 +246,7 @@ function Navbar() {
         </nav>
 
         <div className="hidden lg:block">
-          <Button to="/contact" variant="light" arrow magnetic shine className="!py-2.5">
+          <Button to="/contact" variant="light" arrow shine className="!py-2.5">
             Get a quote
           </Button>
         </div>

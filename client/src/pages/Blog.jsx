@@ -73,7 +73,7 @@ function ArticleCard({ a }) {
       <Link to={`/blog/${a.slug}`} className="card group flex h-full flex-col overflow-hidden rounded-[20px] transition-all duration-500 hover:-translate-y-1">
         <div className="relative aspect-[16/10] overflow-hidden">
           <img src={a.image} alt="" loading="lazy" className="size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
-          <span className="absolute left-4 top-4 rounded-full bg-[#050c18]/70 px-3 py-1 text-[12.5px] font-semibold text-white backdrop-blur">{a.category}</span>
+          <span className="absolute left-4 top-4 rounded-full bg-[#091428]/70 px-3 py-1 text-[12.5px] font-semibold text-white backdrop-blur">{a.category}</span>
         </div>
         <div className="flex flex-1 flex-col p-6">
           <Meta a={a} />
@@ -142,7 +142,7 @@ function Blog() {
                   <p className="mt-4 text-[16.5px] leading-8 text-ink/75">{featured.excerpt}</p>
                   <span className="mt-7 inline-flex items-center gap-3 text-[15px] font-semibold text-white">
                     Read article
-                    <span className="grid size-10 place-items-center rounded-full bg-[#fff] text-[#0a1424] transition-all duration-500 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
+                    <span className="grid size-10 place-items-center rounded-full bg-[#fff] text-[#0c1a34] transition-all duration-500 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
                       <LuArrowUpRight aria-hidden="true" className="size-5" />
                     </span>
                   </span>
@@ -179,7 +179,7 @@ function Blog() {
                       const on = cat === c;
                       return (
                         <button key={c} type="button" aria-pressed={on} onClick={() => update("category", c)} className={`relative rounded-full px-4 py-2 text-[14px] font-semibold transition-colors ${on ? "text-white" : "border border-line text-slate hover:text-ink"}`}>
-                          {on && <motion.span layoutId="blog-cat" aria-hidden="true" className="absolute inset-0 rounded-full bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
+                          {on && <motion.span layoutId="blog-cat" aria-hidden="true" className="absolute inset-0 rounded-full bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
                           <span className="relative">{c}</span>
                         </button>
                       );

@@ -2,13 +2,15 @@ import FillText from "./FillText";
 import { Reveal } from "./Reveal";
 import DecodeText from "./fx/DecodeText";
 
-function SectionHeading({ kicker, title, intro, className = "", center = false }) {
+function SectionHeading({ kicker, title, intro, className = "" }) {
+  /* every section heading sits on the left, like "Our services" */
+  const center = false;
   return (
     <div className={`max-w-3xl ${center ? "mx-auto text-center" : ""} ${className}`}>
       {kicker && (
         <Reveal>
           <p className={`flex items-center gap-2.5 text-[14px] font-semibold text-brand-deep ${center ? "justify-center" : ""}`}>
-            <span aria-hidden="true" className="size-2 rotate-45 rounded-[2px] bg-brand" />
+            <span aria-hidden="true" className="size-2 rotate-45 rounded-[2px] grad-bar" />
             <DecodeText text={kicker} />
           </p>
         </Reveal>

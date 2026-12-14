@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useAnimationFrame, useInView, useMotionValue, useReducedMotion } from "framer-motion";
 import { useRef, useState } from "react";
 import { LuChevronDown } from "react-icons/lu";
+import useHoverPause from "../lib/useHoverPause";
 
 /*
   The Why Sedulous list as a reusable piece: one item open at a time, moving to
@@ -12,7 +13,7 @@ function AutoAccordion({ items, duration = 5000, children, className = "" }) {
   const reduce = useReducedMotion();
   const inView = useInView(ref, { margin: "-20% 0px -20% 0px" });
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const { paused, bind: hover } = useHoverPause();
   const progress = useMotionValue(0);
 
   useAnimationFrame((_, delta) => {
@@ -33,8 +34,7 @@ function AutoAccordion({ items, duration = 5000, children, className = "" }) {
     <div
       ref={ref}
       className={`grid items-center gap-12 lg:grid-cols-2 lg:gap-16 ${className}`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      {...hover}
     >
       {children?.(active, pick)}
       <ol className="border-t border-line">

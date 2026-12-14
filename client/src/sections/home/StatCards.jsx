@@ -36,7 +36,7 @@ function StatCards() {
                     <DecodeText text={label} className="text-[13px] font-semibold text-brand-deep" />
                     <Icon aria-hidden="true" className="size-5 text-slate transition-colors duration-500 group-hover:text-brand-deep" />
                   </div>
-                  <p className="mt-4 font-display text-[2.3rem] sm:mt-6 sm:text-[3.2rem] font-semibold leading-none tracking-[-0.04em] text-ink [&_[data-suffix]]:text-brand">
+                  <p className="mt-4 font-display text-[2.3rem] sm:mt-6 sm:text-[3.2rem] font-semibold leading-none tracking-[-0.04em] text-brand-deep [&_[data-suffix]]:text-brand-deep">
                     <RollingCounter value={value} />
                   </p>
                   <p className="mt-3 text-[13px] leading-5 text-slate sm:mt-5 sm:text-[15px] sm:leading-7">{text}</p>

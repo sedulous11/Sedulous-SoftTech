@@ -13,17 +13,20 @@ if (process.env.SMTP_HOST) {
 const escape = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 /* Emails the enquiry to the team. Skipped (returns false) when SMTP isn't configured. */
-exports.sendEnquiryMail = async (e) => {
+exports.sendEnquiryMail = async (e, file) => {
   if (!transporter) return false;
+  const row = (k, v) => `<b>${k}:</b> ${escape(v || "—")}<br/>`;
   await transporter.sendMail({
     from: `"Sedulous website" <${process.env.SMTP_USER}>`,
     to: process.env.MAIL_TO || process.env.SMTP_USER,
     replyTo: e.email,
-    subject: `New enquiry from ${e.name}${e.service ? ` — ${e.service}` : ""}`,
-    html: `<h2>New website enquiry</h2>
-      <p><b>Name:</b> ${escape(e.name)}<br/><b>Email:</b> ${escape(e.email)}<br/>
-      <b>Phone:</b> ${escape(e.phone || "—")}<br/><b>Service:</b> ${escape(e.service || "Not sure yet")}</p>
-      <p>${escape(e.message).replace(/\n/g, "<br/>")}</p>`,
+    subject: `New project enquiry from ${e.name}${e.company ? ` (${e.company})` : ""}${e.service ? ` — ${e.service}` : ""}`,
+    html: `<h2>New project enquiry</h2>
+      <p>${row("Name", e.name)}${row("Email", e.email)}${row("Phone", e.phone)}${row("Company", e.company)}
+      ${row("Service", e.service || "Not sure yet")}${row("Budget", e.budget)}${row("Timeline", e.timeline)}</p>
+      <p>${escape(e.message).replace(/\n/g, "<br/>")}</p>
+      ${file ? `<p><i>Attached: ${escape(file.name)}</i></p>` : ""}`,
+    attachments: file ? [{ filename: file.name, content: file.data, contentType: file.type }] : [],
   });
   return true;
 };

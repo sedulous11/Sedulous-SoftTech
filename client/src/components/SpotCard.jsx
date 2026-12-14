@@ -12,7 +12,7 @@ const track = (e) => {
   spotlight, slowly turning ring pattern, gradient icon tile and a bottom rule
   that draws in on hover. Accent defaults to the brand cyan.
 */
-function SpotCard({ icon: Icon, title, text, hue = "#12b0e6", children, className = "" }) {
+function SpotCard({ icon: Icon, title, text, hue = "#2a6ae6", children, className = "" }) {
   return (
     <Tilt className="h-full" max={4}>
       <div

@@ -61,15 +61,15 @@ function DeckPanel({ index, pos, count, scale, post, ghost, onSelect, onHover, f
       {post ? (
         <>
           <img src={post.image} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-          <span className="absolute inset-0 bg-gradient-to-tr from-[#050c18]/90 via-[#050c18]/30 to-transparent" />
+          <span className="absolute inset-0 bg-gradient-to-tr from-[#091428]/90 via-[#091428]/30 to-transparent" />
         </>
       ) : (
-        <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(18,176,230,.22),transparent_60%),radial-gradient(ellipse_at_80%_90%,rgba(127,220,255,.14),transparent_60%)]" />
+        <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(22,88,216,.22),transparent_60%),radial-gradient(ellipse_at_80%_90%,rgba(126,166,238,.14),transparent_60%)]" />
       )}
       <span className="deck-glass absolute inset-0" />
       <span className="absolute left-4 right-4 top-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.22em] text-white/75">
         <span className="flex items-center gap-2">
-          <span className="size-1.5 rounded-full bg-brand shadow-[0_0_8px_#12b0e6]" />
+          <span className="size-1.5 rounded-full bg-brand shadow-[0_0_8px_#2a6ae6]" />
           {post ? post.category : ghost.kicker}
         </span>
         <span>{post ? post.readTime : ""}</span>
@@ -81,7 +81,7 @@ function DeckPanel({ index, pos, count, scale, post, ghost, onSelect, onHover, f
       >
         {post ? post.title : ghost.big}
       </span>
-      <motion.span style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-[#050c18]" />
+      <motion.span style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-[#091428]" />
     </>
   );
 
@@ -216,9 +216,9 @@ function BlogDeck({ posts }) {
 
   return (
     <section className="theme-dark relative border-y border-line bg-night-2">
-      <div ref={stage} className="relative flex h-[100svh] min-h-[640px] max-h-[900px] flex-col overflow-hidden">
+      <div ref={stage} className="relative flex h-[88svh] min-h-[600px] max-h-[780px] flex-col overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_45%,rgba(18,176,230,.14),transparent_55%),radial-gradient(ellipse_at_85%_15%,rgba(127,220,255,.1),transparent_45%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_45%,rgba(22,88,216,.14),transparent_55%),radial-gradient(ellipse_at_85%_15%,rgba(126,166,238,.1),transparent_45%)]" />
           <div className="dots absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_center,#000_10%,transparent_70%)]" />
         </div>
 
@@ -253,7 +253,7 @@ function BlogDeck({ posts }) {
             {mode === "index" && (
               <motion.div className="w-full" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 16 }} transition={{ duration: 0.4, ease: EASE }}>
                 <Container>
-                  <div className="pointer-events-auto ml-auto max-w-2xl overflow-hidden rounded-[18px] border border-white/10 bg-[#0a1424]/75 backdrop-blur-xl">
+                  <div className="pointer-events-auto ml-auto max-w-2xl overflow-hidden rounded-[18px] border border-white/10 bg-[#0c1a34]/75 backdrop-blur-xl">
                     <IndexList items={posts} />
                   </div>
                 </Container>
@@ -269,7 +269,7 @@ function BlogDeck({ posts }) {
               {mode === "overview" && (
                 <motion.div
                   key={current.slug}
-                  className="pointer-events-auto w-full max-w-md rounded-[18px] border border-white/12 bg-[#0a1424]/70 p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,.8)] backdrop-blur-xl sm:p-6"
+                  className="pointer-events-auto w-full max-w-md rounded-[18px] border border-white/12 bg-[#0c1a34]/70 p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,.8)] backdrop-blur-xl sm:p-6"
                   onMouseEnter={() => setHovering(true)}
                   onMouseLeave={() => setHovering(false)}
                   initial={{ opacity: 0, y: 24 }}

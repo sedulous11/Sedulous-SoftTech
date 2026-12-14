@@ -60,11 +60,11 @@ function MorphParticles({ icons, active, className = "" }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     // second dot colour follows the theme: pale cyan on navy, deep cyan on white
-    let accent = "#7fdcff";
+    let accent = "#b4cbf6";
     let tick = 0;
     const readAccent = () => {
       const v = getComputedStyle(canvas).getPropertyValue("--color-brand-deep").trim();
-      accent = v === "#0782b0" ? "#0782b0" : "#7fdcff";
+      accent = v === "#0f47b8" ? "#0f47b8" : "#b4cbf6";
     };
     readAccent();
     const frame = () => {
@@ -83,7 +83,7 @@ function MorphParticles({ icons, active, className = "" }) {
         const jx = reduce ? 0 : Math.sin(t * 1.6 + d.ph) * 0.006;
         const jy = reduce ? 0 : Math.cos(t * 1.3 + d.ph) * 0.006;
         ctx.globalAlpha = 0.55 + 0.45 * Math.sin(d.ph + t);
-        ctx.fillStyle = i % 3 ? "#12b0e6" : accent;
+        ctx.fillStyle = i % 3 ? "#2a6ae6" : accent;
         ctx.fillRect(w / 2 + (d.x + jx) * scale - 1.1, w / 2 + (d.y + jy) * scale - 1.1, 2.2, 2.2);
       }
       ctx.globalAlpha = 1;

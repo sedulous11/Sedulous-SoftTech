@@ -27,7 +27,7 @@ function Faq() {
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className={`rounded-2xl transition-all duration-300 ${isOpen ? "card" : "border border-line bg-panel hover:border-brand/40 hover:shadow-[0_10px_24px_-16px_rgba(10,37,64,.35)]"}`}>
+              <div key={f.q} className={`rounded-2xl transition-all duration-300 ${isOpen ? "card" : "border border-line bg-panel hover:border-brand/40 hover:shadow-[0_10px_24px_-16px_rgba(12,26,52,.35)]"}`}>
                 <h3 className="font-sans">
                   <button
                     type="button"

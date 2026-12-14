@@ -11,7 +11,7 @@ function IotFlow({ className = "" }) {
     <div className={`rounded-[14px] border border-white/15 bg-[#06101e]/80 px-3 pb-1 pt-3 shadow-[0_20px_40px_-20px_rgba(0,0,0,.7)] backdrop-blur-md ${className}`}>
       <motion.svg viewBox="0 0 400 124" role="img" aria-label="Illustration: a device sends data to the cloud and on to a live dashboard" className="h-auto w-full" {...viewProps(reduce)}>
         {/* device */}
-        <motion.rect variants={draw(0)} x="34" y="34" width="38" height="56" rx="8" className="fill-[#0b1424] stroke-white/80" strokeWidth="2" />
+        <motion.rect variants={draw(0)} x="34" y="34" width="38" height="56" rx="8" className="fill-[#0c1a34] stroke-white/80" strokeWidth="2" />
         <motion.rect variants={draw(0.2)} x="41" y="42" width="24" height="16" rx="3" className="stroke-brand" strokeWidth="2" />
         <motion.circle variants={pop(0.5)} cx="53" cy="74" r="5" className="fill-brand" />
         {/* signal waves */}
@@ -33,12 +33,12 @@ function IotFlow({ className = "" }) {
         <motion.path
           variants={draw(0.6)}
           d="M176 74 h56 a16 16 0 0 0 2 -32 a24 24 0 0 0 -45 -6 a17 17 0 0 0 -13 38 z"
-          className="fill-[#0b1424] stroke-white/80"
+          className="fill-[#0c1a34] stroke-white/80"
           strokeWidth="2"
         />
         <motion.path variants={draw(1)} d="M196 60 l8 -8 l8 8 M204 52 v16" className="stroke-brand" strokeWidth="2" />
         {/* dashboard */}
-        <motion.rect variants={draw(1.1)} x="292" y="28" width="86" height="58" rx="7" className="fill-[#0b1424] stroke-white/80" strokeWidth="2" />
+        <motion.rect variants={draw(1.1)} x="292" y="28" width="86" height="58" rx="7" className="fill-[#0c1a34] stroke-white/80" strokeWidth="2" />
         <motion.path variants={draw(1.3)} d="M323 86 v10 M311 98 h24" className="stroke-white/80" strokeWidth="2" />
         {[0, 1, 2].map((i) => (
           <motion.rect key={i} variants={pop(1.4 + i * 0.1)} x={302 + i * 11} y={66 - i * 7} width="7" height={12 + i * 7} rx="1.5" className="fill-brand/50" />

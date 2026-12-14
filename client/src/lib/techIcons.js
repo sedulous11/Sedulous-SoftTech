@@ -31,16 +31,16 @@ export const techMap = {
   Spark: [SiApachespark, "#E25A1C"],
   OpenAI: [LuSparkles, "#10a37f"],
   Android: [SiAndroid, "#3DDC84"],
-  "Web app": [LuGlobe, "#12b0e6"],
-  "Web panel": [LuGlobe, "#12b0e6"],
-  "REST API": [LuWorkflow, "#12b0e6"],
-  QR: [LuQrCode, "#12b0e6"],
-  OTP: [LuKeyRound, "#12b0e6"],
-  IoT: [LuCpu, "#12b0e6"],
+  "Web app": [LuGlobe, "#2a6ae6"],
+  "Web panel": [LuGlobe, "#2a6ae6"],
+  "REST API": [LuWorkflow, "#2a6ae6"],
+  QR: [LuQrCode, "#2a6ae6"],
+  OTP: [LuKeyRound, "#2a6ae6"],
+  IoT: [LuCpu, "#2a6ae6"],
   "Power BI": [LuChartColumn, "#F2C811"],
   SQL: [LuDatabase, "#4479A1"],
   Azure: [LuCloud, "#0078D4"],
 };
 
-export const techColor = (name) => (techMap[name] ?? [LuCode, "#12b0e6"])[1];
+export const techColor = (name) => (techMap[name] ?? [LuCode, "#2a6ae6"])[1];
 

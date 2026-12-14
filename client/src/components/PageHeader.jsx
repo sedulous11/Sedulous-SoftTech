@@ -8,7 +8,7 @@ import { Reveal } from "./Reveal";
 export function GlassCard({ children, className = "", solid = false }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-[20px] ${solid ? "bg-[#0a1424]/90" : "bg-[#0a1424]/55"} ${/(^|\s)p-\d/.test(className) ? "" : "p-6"} text-white ring-1 ring-white/15 backdrop-blur-xl shadow-[0_30px_70px_-30px_rgba(0,0,0,.8)] ${className}`}
+      className={`relative overflow-hidden rounded-[20px] ${solid ? "bg-[#0c1a34]/90" : "bg-[#0c1a34]/55"} ${/(^|\s)p-\d/.test(className) ? "" : "p-6"} text-white ring-1 ring-white/15 backdrop-blur-xl shadow-[0_30px_70px_-30px_rgba(0,0,0,.8)] ${className}`}
     >
       <span aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
       {children}
@@ -26,10 +26,10 @@ function PageHeader({ title, intro, crumbs = [], children, aside, asideOnPhone =
   return (
     <section className="theme-dark relative isolate overflow-hidden bg-night">
       <img src={image} alt="" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full animate-kenburns object-cover" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(3,8,16,.95)_0%,rgba(3,8,16,.8)_48%,rgba(3,8,16,.55)_100%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(7,16,30,.95)_0%,rgba(7,16,30,.8)_48%,rgba(7,16,30,.55)_100%)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-night to-transparent" />
       {/* soft cyan light beam from the top left */}
-      <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[140%] w-[380px] rotate-[28deg] bg-[linear-gradient(180deg,rgba(18,176,230,.35),transparent_70%)] blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[140%] w-[380px] rotate-[28deg] bg-[linear-gradient(180deg,rgba(22,88,216,.35),transparent_70%)] blur-3xl" />
       <div aria-hidden="true" className="dots absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(70%_80%_at_80%_40%,#000,transparent)]" />
       <div aria-hidden="true" className="aurora -z-10 opacity-60" />
 

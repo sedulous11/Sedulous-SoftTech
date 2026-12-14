@@ -60,7 +60,7 @@ function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden rounded-[18px] bg-[radial-gradient(120%_140%_at_0%_0%,#12b0e6_0%,#0a4a66_45%,#050c18_100%)] px-6 py-7 ring-1 ring-white/10 sm:px-10 sm:py-8"
+          className="relative overflow-hidden rounded-[18px] bg-[radial-gradient(120%_140%_at_0%_0%,#2a6ae6_0%,#0f2c5c_45%,#070f1f_100%)] px-6 py-7 ring-1 ring-white/10 sm:px-10 sm:py-8"
         >
           <div aria-hidden="true" className="aurora" />
           <div aria-hidden="true" className="absolute -right-20 -top-24 size-72 rounded-full border-[48px] border-white/10" />
@@ -80,10 +80,10 @@ function Footer() {
               </div>
             </div>
             <div className="grid shrink-0 gap-3 sm:flex sm:flex-wrap">
-              <Button to="/contact" variant="light" arrow magnetic shine>
+              <Button to="/contact" variant="light" arrow shine>
                 Book a free consultation
               </Button>
-              <Button href={`tel:${company.phones[1].replace(/-/g, "")}`} variant="on-photo" magnetic>
+              <Button href={`tel:${company.phones[1].replace(/-/g, "")}`} variant="on-photo">
                 <LuPhone aria-hidden="true" /> Call us
               </Button>
             </div>
@@ -157,7 +157,7 @@ function Footer() {
 
       {/* bottom bar: live office time, legal links, copyright */}
       <div className="relative border-t border-white/10">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[radial-gradient(60%_100%_at_50%_100%,rgba(18,176,230,.18),transparent)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[radial-gradient(60%_100%_at_50%_100%,rgba(22,88,216,.18),transparent)]" />
         <Container className="relative">
           <div className="flex flex-col items-center gap-3 py-5 text-[13px] text-white/55 lg:flex-row lg:justify-between">
             <LiveClock compact />

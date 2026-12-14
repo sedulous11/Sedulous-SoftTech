@@ -30,7 +30,7 @@ function CareersTeaser() {
                 </li>
               ))}
             </ul>
-            <Button to="/careers" variant="light" arrow magnetic className="mt-8 self-start">
+            <Button to="/careers" variant="light" arrow className="mt-8 self-start">
               See open positions
             </Button>
           </div>

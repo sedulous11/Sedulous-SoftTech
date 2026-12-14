@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Link, useParams } from "react-router-dom";
 import { LuArrowLeft, LuArrowRight, LuClock, LuTag, LuCalendarDays, LuListTree, LuLink, LuCheck } from "react-icons/lu";
 import { FaLinkedinIn, FaXTwitter, FaFacebookF } from "react-icons/fa6";
@@ -69,8 +70,31 @@ function Share({ url, title }) {
           {copied ? <LuCheck aria-hidden="true" className="size-4" /> : <LuLink aria-hidden="true" className="size-4" />}
         </button>
       </div>
+      {/* small confirmation that slides up from the bottom of the screen */}
+      <AnimatePresence>
+        {copied && (
+          <motion.p
+            role="status"
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.98 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-6 left-1/2 z-[300] -ml-[90px] flex w-[180px] items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[14px] font-semibold text-night shadow-[0_18px_40px_-14px_rgba(9,20,40,.6)]"
+          >
+            <LuCheck aria-hidden="true" className="size-4" /> Link copied
+          </motion.p>
+        )}
+      </AnimatePresence>
     </div>
   );
+}
+
+/* how far through the article the reader is: fills the contents line, no page-wide bar */
+function useReadProgress(ref) {
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 30%", "end 70%"] });
+  const p = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
+  const label = useTransform(p, (v) => `${Math.round(Math.min(1, Math.max(0, v)) * 100)}% read`);
+  return { p, label };
 }
 
 function BlogPost() {
@@ -79,6 +103,8 @@ function BlogPost() {
   const post = articles[i];
   const ids = post?.headings ? post.headings.map(slugify) : [];
   const active = useActiveHeading(ids);
+  const bodyRef = useRef(null);
+  const read = useReadProgress(bodyRef);
   if (!post) return <NotFound />;
 
   const url = `${company.siteUrl}/blog/${post.slug}`;
@@ -127,7 +153,7 @@ function BlogPost() {
         </div>
       </PageHeader>
 
-      <article className="py-16 sm:py-20 lg:py-24">
+      <article ref={bodyRef} className="py-16 sm:py-20 lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-[1fr_290px] lg:gap-16">
           <div className="min-w-0 max-w-[720px]">
             {/* 6. Table of contents (phones and tablets; desktop has it in the sidebar) */}
@@ -225,10 +251,11 @@ function BlogPost() {
                   <LuListTree aria-hidden="true" className="size-4 text-brand" /> In this article
                 </p>
                 <ol className="relative mt-4 space-y-1 border-l border-line">
+                  <motion.span aria-hidden="true" style={{ scaleY: read.p }} className="absolute -left-px top-0 h-full w-[2px] origin-top rounded-full bg-brand/45" />
                   {post.headings.map((h, n) => {
                     const on = active === ids[n];
                     return (
-                      <li key={h}>
+                      <li key={h} className="relative">
                         <a
                           href={`#${ids[n]}`}
                           className={`-ml-px block border-l-2 py-1.5 pl-4 text-[14.5px] leading-snug transition-all duration-300 ${on ? "border-brand font-semibold text-ink" : "border-transparent text-slate hover:text-ink"}`}
@@ -239,6 +266,10 @@ function BlogPost() {
                     );
                   })}
                 </ol>
+                <p className="mt-4 flex items-center gap-2 text-[12.5px] font-semibold text-slate">
+                  <LuClock aria-hidden="true" className="size-3.5" /> <motion.span>{read.label}</motion.span>
+                  <span aria-hidden="true">·</span> {post.readTime}
+                </p>
               </div>
             )}
             <div className="card rounded-[18px] p-6">

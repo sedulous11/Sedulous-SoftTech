@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import useHoverPause from "../lib/useHoverPause";
 
 /*
   Cards that turn like pages in a book (the CupidCoder Projects animation).
   - Opening: when the row scrolls into view, the pages arrive one by one.
   - Every few seconds the left page turns over the spine and a new one swings in from the right.
   - Each landing page gets a spine shadow, a light sweep and a glowing page edge.
-  - Drag/swipe or use the arrows and dots; hover, focus or leaving the screen pauses it.
+  - Drag/swipe or use the arrows and dots; pointing at it (or keyboard focus) pauses it; it also rests while off screen.
   No countdown bar (the site avoids progress bars).
 */
 const GAP = 24;
@@ -75,7 +76,7 @@ function Page({ children }) {
       />
       <motion.span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 z-20 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[rgba(18,176,230,.18)] to-transparent"
+        className="pointer-events-none absolute inset-y-0 z-20 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-[rgba(22,88,216,.18)] to-transparent"
         initial={{ left: "-60%" }}
         animate={{ left: "130%" }}
         transition={{ duration: 1.4, delay: 0.35, ease: "easeInOut" }}
@@ -95,8 +96,6 @@ function PageBook({ items, render, getKey, label = "Showcase" }) {
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [revealed, setRevealed] = useState(0);
-  const [hovering, setHovering] = useState(false);
-  const [focused, setFocused] = useState(false);
   const dragX = useRef(null);
 
   // opening: pages arrive one by one
@@ -108,7 +107,8 @@ function PageBook({ items, render, getKey, label = "Showcase" }) {
 
   const opening = revealed < perView;
   const canTurn = n > perView;
-  const paused = hovering || focused || !inView || opening || !canTurn;
+  const { paused: pointing, bind: hover } = useHoverPause();
+  const paused = pointing || !inView || opening || !canTurn;
 
   const turn = useCallback(
     (d) => {
@@ -157,10 +157,7 @@ function PageBook({ items, render, getKey, label = "Showcase" }) {
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      onFocus={() => setFocused(true)}
-      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
+      {...hover}
       onPointerDown={(e) => (dragX.current = e.clientX)}
       onPointerUp={(e) => {
         if (dragX.current == null) return;
@@ -171,7 +168,7 @@ function PageBook({ items, render, getKey, label = "Showcase" }) {
       className="relative touch-pan-y [perspective:2200px]"
     >
       {/* spine glow on the left, light floor underneath */}
-      <span aria-hidden="true" className="absolute -left-3 bottom-6 top-6 hidden w-px bg-gradient-to-b from-transparent via-brand/70 to-transparent shadow-[0_0_18px_2px_rgba(18,176,230,.45)] md:block" />
+      <span aria-hidden="true" className="absolute -left-3 bottom-6 top-6 hidden w-px bg-gradient-to-b from-transparent via-brand/70 to-transparent shadow-[0_0_18px_2px_rgba(22,88,216,.45)] md:block" />
       <span aria-hidden="true" className="absolute -bottom-6 left-[5%] right-[5%] h-10 rounded-[50%] bg-brand/15 blur-2xl" />
 
       <div className="relative flex min-h-[600px] [transform-style:preserve-3d]" style={{ gap: GAP }}>

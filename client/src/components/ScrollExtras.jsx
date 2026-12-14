@@ -20,7 +20,7 @@ export function BackToTop() {
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
-          className="group fixed bottom-6 right-6 z-50 grid size-12 place-items-center rounded-full bg-brand text-white shadow-[0_14px_30px_-10px_rgba(18,165,214,.9)] transition-colors hover:bg-night"
+          className="group fixed bottom-6 right-6 z-50 grid size-12 place-items-center rounded-full bg-brand text-white shadow-[0_14px_30px_-10px_rgba(22,88,216,.9)] transition-colors hover:bg-night"
         >
           <LuArrowUp aria-hidden="true" className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5" />
         </motion.button>

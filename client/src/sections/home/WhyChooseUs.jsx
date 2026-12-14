@@ -4,6 +4,7 @@ import { LuGraduationCap, LuLayers, LuShieldCheck, LuTimer, LuHeadset, LuIndianR
 import Container from "../../components/Container";
 import SectionHeading from "../../components/SectionHeading";
 import MorphParticles from "../../components/art/MorphParticles";
+import useHoverPause from "../../lib/useHoverPause";
 
 const reasons = [
   { icon: LuGraduationCap, title: "IIT-led engineering", text: "Senior engineers with Microsoft and IBM experience lead and review every project.", tag: "Senior review" },
@@ -73,7 +74,7 @@ function Hub({ active, onPick, reduce }) {
               transition={{ duration: 2.8, repeat: Infinity, delay: k * 1.4, ease: "easeOut" }}
             />
           ))}
-        <div className="relative grid size-full place-items-center rounded-full border border-line bg-panel shadow-[0_24px_60px_-20px_rgba(18,176,230,.55)]">
+        <div className="relative grid size-full place-items-center rounded-full border border-line bg-panel shadow-[0_24px_60px_-20px_rgba(22,88,216,.55)]">
           <div className="flex flex-col items-center px-3 text-center">
             <MorphParticles icons={reasons.map((r) => r.icon)} active={active} className="size-[104px] sm:size-[136px]" />
           </div>
@@ -94,7 +95,7 @@ function Hub({ active, onPick, reduce }) {
             style={{ left: `${q.x}%`, top: `${q.y}%` }}
             className={`absolute grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-2xl border transition-all duration-500 sm:size-14 ${
               on
-                ? "scale-110 border-transparent bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] text-white shadow-[0_0_0_6px_color-mix(in_srgb,var(--color-brand)_20%,transparent),0_14px_30px_-10px_rgba(18,176,230,.9)]"
+                ? "scale-110 border-transparent bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] text-white shadow-[0_0_0_6px_color-mix(in_srgb,var(--color-brand)_20%,transparent),0_14px_30px_-10px_rgba(22,88,216,.9)]"
                 : "border-line bg-panel text-brand-deep hover:border-brand/60"
             }`}
           >
@@ -111,7 +112,7 @@ function WhyChooseUs() {
   const reduce = useReducedMotion();
   const inView = useInView(ref, { margin: "-20% 0px -20% 0px" });
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const { paused, bind: hover } = useHoverPause();
   const progress = useMotionValue(0);
 
   // auto-advance while visible and not hovered
@@ -134,7 +135,6 @@ function WhyChooseUs() {
       <div aria-hidden="true" className="dots absolute inset-0 [mask-image:radial-gradient(60%_50%_at_50%_0%,#000,transparent)]" />
       <Container className="relative">
         <SectionHeading
-          center
           kicker="Why Sedulous"
           title="Why organisations choose to build with us"
           intro="Six reasons railway divisions, hospitals and businesses keep coming back."
@@ -142,8 +142,7 @@ function WhyChooseUs() {
 
         <div
           className="mt-12 grid items-center gap-10 sm:mt-16 md:grid-cols-2 lg:gap-16"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          {...hover}
         >
           <Hub active={active} onPick={pick} reduce={reduce} />
 

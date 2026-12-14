@@ -67,9 +67,11 @@ function SwipeDeck({ children, from = "sm", grid = "", width, label = "Cards", c
   }, []);
 
   // When the row first scrolls into view it nudges sideways once (a hint that it swipes),
-  // then moves on by itself every few seconds until someone touches it.
+  // then moves on by itself every few seconds. Pointing at it with a mouse pauses it;
+  // a touch, swipe or button press gives the visitor 8 seconds, then it carries on.
   const reduce = useReducedMotion();
-  const touched = useRef(false);
+  const touched = useRef(0); // time until which a touch/swipe/button press holds it still
+  const pointing = useRef(false);
   const activeRef = useRef(0);
   useEffect(() => {
     activeRef.current = active;
@@ -78,10 +80,15 @@ function SwipeDeck({ children, from = "sm", grid = "", width, label = "Cards", c
     const el = ref.current;
     if (!el || reduce) return;
     const swipes = () => el.scrollWidth > el.clientWidth + 8; // false once it has become a grid
-    const stop = () => (touched.current = true);
-    el.addEventListener("pointerdown", stop, { passive: true });
-    el.addEventListener("touchstart", stop, { passive: true });
-    el.addEventListener("wheel", stop, { passive: true });
+    const hold = () => (touched.current = Date.now() + 8000);
+    const enter = (e) => {
+      if (e.pointerType === "mouse" && (e.movementX || e.movementY)) pointing.current = true;
+    };
+    const leave = () => (pointing.current = false);
+    el.addEventListener("pointerdown", hold, { passive: true });
+    el.addEventListener("touchstart", hold, { passive: true });
+    el.addEventListener("pointermove", enter, { passive: true });
+    el.addEventListener("pointerleave", leave, { passive: true });
     let visible = false;
     let nudged = false;
     let timer;
@@ -101,7 +108,7 @@ function SwipeDeck({ children, from = "sm", grid = "", width, label = "Cards", c
     }, { threshold: 0.6 });
     io.observe(el);
     const id = setInterval(() => {
-      if (!visible || touched.current || !swipes()) return;
+      if (!visible || pointing.current || Date.now() < touched.current || !swipes()) return;
       const next = activeRef.current >= el.children.length - 1 ? 0 : activeRef.current + 1;
       scrollToItem(el, next);
     }, 4500);
@@ -109,9 +116,10 @@ function SwipeDeck({ children, from = "sm", grid = "", width, label = "Cards", c
       io.disconnect();
       clearInterval(id);
       clearTimeout(timer);
-      el.removeEventListener("pointerdown", stop);
-      el.removeEventListener("touchstart", stop);
-      el.removeEventListener("wheel", stop);
+      el.removeEventListener("pointerdown", hold);
+      el.removeEventListener("touchstart", hold);
+      el.removeEventListener("pointermove", enter);
+      el.removeEventListener("pointerleave", leave);
     };
   }, [reduce]);
 
@@ -136,7 +144,7 @@ function SwipeDeck({ children, from = "sm", grid = "", width, label = "Cards", c
         <div className={`mt-5 flex items-center justify-center gap-3 ${m.hide}`}>
           <button
             type="button"
-            onClick={() => { touched.current = true; go(active - 1); }}
+            onClick={() => { touched.current = Date.now() + 8000; go(active - 1); }}
             disabled={active === 0}
             aria-label="Previous"
             className="grid size-9 place-items-center rounded-full border border-line bg-panel text-ink transition-opacity disabled:opacity-35"
@@ -148,7 +156,7 @@ function SwipeDeck({ children, from = "sm", grid = "", width, label = "Cards", c
               <button
                 key={i}
                 type="button"
-                onClick={() => { touched.current = true; go(i); }}
+                onClick={() => { touched.current = Date.now() + 8000; go(i); }}
                 aria-label={`Show item ${i + 1}`}
                 aria-current={i === active}
                 className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-brand" : "w-1.5 bg-slate/40"}`}
@@ -157,7 +165,7 @@ function SwipeDeck({ children, from = "sm", grid = "", width, label = "Cards", c
           </div>
           <button
             type="button"
-            onClick={() => { touched.current = true; go(active + 1); }}
+            onClick={() => { touched.current = Date.now() + 8000; go(active + 1); }}
             disabled={active === items.length - 1}
             aria-label="Next"
             className="grid size-9 place-items-center rounded-full border border-line bg-panel text-ink transition-opacity disabled:opacity-35"

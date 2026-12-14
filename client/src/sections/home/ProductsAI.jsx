@@ -4,6 +4,7 @@ import { LuFingerprint, LuWind, LuBrainCircuit, LuCheck, LuRadio } from "react-i
 import Container from "../../components/Container";
 import Button from "../../components/Button";
 import FillText from "../../components/FillText";
+import useHoverPause from "../../lib/useHoverPause";
 
 /*
   Product showcase: pick a product (tabs auto-cycle) and see the device with its
@@ -136,11 +137,11 @@ function GasConsole({ reduce, sizer = false }) {
         <line x1="0" x2="300" y1="60" y2="60" stroke="#f87171" strokeDasharray="4 5" strokeOpacity=".7" />
         <text x="298" y="56" textAnchor="end" fill="#f87171" fontSize="9" opacity=".8">alarm threshold</text>
         <path d={`${path} L300 100 L0 100 Z`} fill={`url(#${gid})`} />
-        <path d={path} fill="none" stroke={alert ? "#f87171" : "#12b0e6"} strokeWidth="2" strokeLinejoin="round" />
+        <path d={path} fill="none" stroke={alert ? "#f87171" : "#2a6ae6"} strokeWidth="2" strokeLinejoin="round" />
         <defs>
           <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#12b0e6" stopOpacity=".35" />
-            <stop offset="1" stopColor="#12b0e6" stopOpacity="0" />
+            <stop offset="0" stopColor="#2a6ae6" stopOpacity=".35" />
+            <stop offset="1" stopColor="#2a6ae6" stopOpacity="0" />
           </linearGradient>
         </defs>
       </svg>
@@ -177,7 +178,7 @@ function AiConsole({ reduce }) {
         {!reduce && (
           <motion.span
             aria-hidden="true"
-            className="absolute inset-x-0 h-8 bg-[linear-gradient(180deg,transparent,rgba(18,176,230,.45),transparent)]"
+            className="absolute inset-x-0 h-8 bg-[linear-gradient(180deg,transparent,rgba(22,88,216,.45),transparent)]"
             animate={{ top: ["-20%", "100%"] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
           />
@@ -192,7 +193,7 @@ function AiConsole({ reduce }) {
             </div>
             <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
               <motion.div
-                className="h-full rounded-full bg-[linear-gradient(90deg,#0a7fb0,#12b0e6)]"
+                className="h-full rounded-full bg-[linear-gradient(90deg,#0f47b8,#2a6ae6)]"
                 initial={reduce ? false : { width: 0 }}
                 animate={{ width: `${b.v}%` }}
                 transition={{ delay: 0.4 + i * 0.15, duration: 1, ease: [0.22, 1, 0.36, 1] }}
@@ -211,7 +212,7 @@ const consoles = { bio: AttendanceConsole, gas: GasConsole, ai: AiConsole };
 function ProductPanel({ p, reduce, sizer = false }) {
   const Console = consoles[p.key];
   return (
-    <div className="theme-dark rounded-2xl bg-[#060d1a] p-5 ring-1 ring-white/10 shadow-[0_24px_50px_-28px_rgba(10,26,47,.7)]">
+    <div className="theme-dark rounded-2xl bg-[#060d1a] p-5 ring-1 ring-white/10 shadow-[0_24px_50px_-28px_rgba(21,21,21,.7)]">
       <p className="mb-4 flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-brand">
         <LuRadio aria-hidden="true" className="size-3.5" /> Live console
         <span className="font-medium normal-case tracking-normal text-white/40">· demo data</span>
@@ -249,7 +250,7 @@ function DeviceStage({ p, reduce }) {
           <motion.img
             src={p.img}
             alt={p.title}
-            className="size-full rounded-[28px] object-cover shadow-[0_40px_60px_-24px_rgba(10,26,47,.55)] ring-1 ring-line"
+            className="size-full rounded-[28px] object-cover shadow-[0_40px_60px_-24px_rgba(21,21,21,.55)] ring-1 ring-line"
             animate={reduce ? undefined : { y: [0, -10, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -262,7 +263,7 @@ function DeviceStage({ p, reduce }) {
           initial={reduce ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.35 + i * 0.15, duration: 0.5 }}
-          className={`absolute ${SPOTS[i]} flex items-center gap-2 rounded-full bg-panel/90 px-3 py-1.5 text-[12.5px] font-semibold text-ink shadow-[0_10px_24px_-12px_rgba(10,26,47,.45)] ring-1 ring-line backdrop-blur-md`}
+          className={`absolute ${SPOTS[i]} flex items-center gap-2 rounded-full bg-panel/90 px-3 py-1.5 text-[12.5px] font-semibold text-ink shadow-[0_10px_24px_-12px_rgba(21,21,21,.45)] ring-1 ring-line backdrop-blur-md`}
         >
           <span className="grid size-4 place-items-center rounded-full bg-brand text-white">
             <LuCheck aria-hidden="true" className="size-2.5" />
@@ -279,7 +280,7 @@ function ProductsAI() {
   const reduce = useReducedMotion();
   const inView = useInView(ref, { margin: "-25% 0px -25% 0px" });
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const { paused, bind: hover } = useHoverPause();
   const progress = useMotionValue(0);
 
   // auto-advance through the products while visible and not hovered
@@ -304,7 +305,7 @@ function ProductsAI() {
       <div aria-hidden="true" className="absolute -right-40 top-10 size-[520px] rounded-full bg-brand/10 blur-[120px]" />
       <Container className="relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16" >
         {/* left: heading, intro, product tabs and actions */}
-        <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div>
           <p className="flex items-center gap-2.5 text-[14px] font-semibold text-brand-deep">
             <span aria-hidden="true" className="size-2 rotate-45 rounded-[2px] bg-brand" />
             Sedulous products & AI
@@ -318,7 +319,7 @@ function ProductsAI() {
             the field turns into decisions.
           </p>
 
-          <div role="tablist" aria-label="Sedulous products" aria-orientation="vertical" className="mt-9 space-y-3">
+          <div role="tablist" aria-label="Sedulous products" aria-orientation="vertical" className="mt-9 space-y-3" {...hover}>
             {products.map(({ key, icon: Icon, title, tagline }, i) => {
               const on = i === active;
               return (
@@ -330,11 +331,11 @@ function ProductsAI() {
                   onClick={() => pick(i)}
                   className={`group relative flex w-full items-start gap-4 overflow-hidden rounded-2xl border p-4 text-left transition-all duration-500 sm:p-5 ${
                     on
-                      ? "border-brand/50 bg-panel shadow-[0_18px_40px_-24px_rgba(18,176,230,.7)]"
+                      ? "border-brand/50 bg-panel shadow-[0_18px_40px_-24px_rgba(22,88,216,.7)]"
                       : "border-line bg-panel/40 hover:border-brand/30 hover:bg-panel"
                   }`}
                 >
-                  <span className={`grid size-11 shrink-0 place-items-center rounded-xl transition-all duration-500 ${on ? "bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] text-white shadow-[0_10px_22px_-8px_rgba(18,176,230,.9)]" : "bg-brand-soft text-brand-deep group-hover:-rotate-6"}`}>
+                  <span className={`grid size-11 shrink-0 place-items-center rounded-xl transition-all duration-500 ${on ? "bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] text-white shadow-[0_10px_22px_-8px_rgba(22,88,216,.9)]" : "bg-brand-soft text-brand-deep group-hover:-rotate-6"}`}>
                     <Icon aria-hidden="true" className="size-5" />
                   </span>
                   <span>
@@ -360,7 +361,7 @@ function ProductsAI() {
         </div>
 
         {/* right: the device showcase and its live console */}
-        <div role="tabpanel" aria-label={p.title} className="card rounded-[28px] p-5 sm:p-8" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div role="tabpanel" aria-label={p.title} className="card rounded-[28px] p-5 sm:p-8" {...hover}>
           <DeviceStage p={p} reduce={reduce} />
           {/* every console sits in the same grid cell (hidden) so the card is always as tall as the
               tallest one, and switching products never moves the page below */}

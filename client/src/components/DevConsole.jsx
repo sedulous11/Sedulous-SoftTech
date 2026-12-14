@@ -105,7 +105,7 @@ function DevConsole() {
   };
 
   return (
-    <div className="theme-dark overflow-hidden rounded-[18px] border border-white/10 bg-[#070d18] font-mono text-[13px] shadow-[0_30px_70px_-30px_rgba(18,176,230,.55)]">
+    <div className="theme-dark overflow-hidden rounded-[18px] border border-white/10 bg-[#070d18] font-mono text-[13px] shadow-[0_30px_70px_-30px_rgba(22,88,216,.55)]">
       <div className="flex items-center gap-3 border-b border-white/[.07] bg-white/[.03] px-4 py-2.5">
         <span className="flex gap-1.5" aria-hidden="true">
           <span className="size-2.5 rounded-full bg-[#ff5f57]" />

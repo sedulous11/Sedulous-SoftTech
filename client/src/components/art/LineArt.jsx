@@ -135,3 +135,58 @@ export function ScreensArt({ className = "" }) {
     </motion.svg>
   );
 }
+
+/* Contact "what happens next": a looping thread joins the three steps and a pulse travels along it */
+const THREAD = "M140 40 C 230 0, 330 80, 420 40 S 610 0, 700 40";
+export function StepsThread({ className = "" }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.svg viewBox="0 0 840 80" preserveAspectRatio="none" aria-hidden="true" className={`h-auto w-full overflow-visible ${className}`} {...viewProps(reduce)}>
+      <motion.path variants={draw(0, 1.8)} d={THREAD} className="stroke-brand/40" strokeWidth="1.6" />
+      {[140, 420, 700].map((x, i) => (
+        <motion.circle key={x} variants={pop(0.4 + i * 0.5)} cx={x} cy="40" r="5" className="fill-brand" style={box} />
+      ))}
+      {!reduce && (
+        <circle r="4" className="fill-brand">
+          <animateMotion dur="4.5s" begin="1.8s" repeatCount="indefinite" path={THREAD} calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines="0.45 0 0.55 1" />
+        </circle>
+      )}
+    </motion.svg>
+  );
+}
+
+/* Contact location: a pin over a little street grid, with ripples where the office is */
+export function OfficePinArt({ className = "" }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.svg viewBox="0 0 160 110" aria-hidden="true" className={`h-auto w-full ${className}`} {...viewProps(reduce)}>
+      <motion.path variants={draw(0, 1.4)} d="M8 82 H152 M8 58 L152 96 M44 14 V104 M116 10 L100 106" className="stroke-current opacity-30" strokeWidth="1.4" />
+      <motion.path variants={draw(0.3)} d="M120 24 h22 v22 h-22z M18 20 h16 v14 h-16z M128 70 h18 v14 h-18z" className="stroke-current opacity-45" strokeWidth="1.4" />
+      {[0, 1, 2].map((i) => (
+        <motion.ellipse
+          key={i}
+          cx="80"
+          cy="80"
+          rx="10"
+          ry="4"
+          className="stroke-brand"
+          strokeWidth="1.4"
+          style={box}
+          initial={{ opacity: 0, scale: 1 }}
+          animate={reduce ? { opacity: 0.4 } : { opacity: [0.7, 0], scale: [1, 3.2] }}
+          transition={{ duration: 2.4, delay: i * 0.8, repeat: Infinity, ease: "easeOut" }}
+        />
+      ))}
+      <motion.g variants={pop(0.8)} style={box}>
+        <motion.path
+          d="M80 80 C 66 62, 62 54, 62 46 a18 18 0 0 1 36 0 c0 8 -4 16 -18 34 z"
+          className="fill-brand stroke-brand"
+          strokeWidth="1.6"
+          animate={reduce ? undefined : { y: [0, -4, 0] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+        />
+      </motion.g>
+      <motion.circle variants={pop(1)} cx="80" cy="46" r="6" className="fill-white" style={box} />
+    </motion.svg>
+  );
+}

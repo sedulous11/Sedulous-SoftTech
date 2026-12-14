@@ -7,7 +7,7 @@ import { clients } from "../../data/site";
 function LogoItem({ c }) {
   return (
     <figure className="group flex w-[130px] flex-col items-center gap-2.5 sm:w-[160px]">
-      <span className="grid h-[76px] w-full place-items-center rounded-2xl bg-[#fff] p-3 ring-1 ring-line transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_16px_30px_-14px_rgba(18,176,230,.6)] group-hover:ring-brand/50 sm:h-[88px]">
+      <span className="grid h-[76px] w-full place-items-center rounded-2xl bg-[#fff] p-3 ring-1 ring-line transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_16px_30px_-14px_rgba(22,88,216,.6)] group-hover:ring-brand/50 sm:h-[88px]">
         <img src={c.logo} alt="" loading="lazy" className="h-12 w-full object-contain sm:h-14" />
       </span>
       <figcaption className="whitespace-nowrap text-center text-[13px] font-semibold text-slate transition-colors group-hover:text-ink">{c.name}</figcaption>
@@ -28,7 +28,7 @@ function LogoWall({ title = "Trusted by government departments, PSUs and growing
       <Container>
         <FillText
           text={title}
-          className="mx-auto max-w-3xl text-center text-[2rem] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[2.4rem]"
+          className="max-w-3xl text-[2rem] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[2.4rem]"
         />
       </Container>
       <Reveal delay={0.1} className="mt-10">
@@ -37,7 +37,7 @@ function LogoWall({ title = "Trusted by government departments, PSUs and growing
           aria-label="Our clients"
           className="logo-arc relative h-[280px] overflow-hidden [--R:620px] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] sm:h-[300px] sm:[--R:1250px]"
         >
-          <div className="logo-arc-ring absolute left-1/2 top-[230px] size-[calc(var(--R)*2)] -translate-x-1/2 rounded-full border-t-2 border-brand/70 bg-[radial-gradient(48%_5%_at_50%_0%,rgba(18,176,230,.35),transparent)] shadow-[0_-12px_50px_-6px_rgba(18,176,230,.55)] sm:top-[250px]">
+          <div className="logo-arc-ring absolute left-1/2 top-[230px] size-[calc(var(--R)*2)] -translate-x-1/2 rounded-full border-t-2 border-brand/70 bg-[radial-gradient(48%_5%_at_50%_0%,rgba(22,88,216,.35),transparent)] shadow-[0_-12px_50px_-6px_rgba(22,88,216,.55)] sm:top-[250px]">
             {ring.map((c, i) => (
               <div
                 key={i}

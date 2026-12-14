@@ -100,17 +100,17 @@ function ProjectDetail() {
             </div>
           </Reveal>
           <Reveal delay={0.12} className="h-full">
-            <div className="theme-dark relative h-full overflow-hidden rounded-[22px] bg-[radial-gradient(120%_140%_at_0%_0%,#12b0e6_0%,#0a4a66_45%,#050c18_100%)] p-7 text-white ring-1 ring-white/10 sm:p-9">
+            <div className="theme-dark relative h-full overflow-hidden rounded-[22px] bg-[radial-gradient(120%_140%_at_0%_0%,#2a6ae6_0%,#0f2c5c_45%,#070f1f_100%)] p-7 text-white ring-1 ring-white/10 sm:p-9">
               <div aria-hidden="true" className="aurora" />
               <span className="relative grid size-12 place-items-center rounded-2xl bg-white/15 ring-1 ring-white/25">
                 <LuLightbulb aria-hidden="true" className="size-6" />
               </span>
-              <p className="relative mt-5 text-[14px] font-semibold text-[#bfefff]">Our solution</p>
+              <p className="relative mt-5 text-[14px] font-semibold text-[#cddcff]">Our solution</p>
               <h2 className="relative mt-1 text-[1.6rem] font-semibold tracking-[-0.02em] text-ink">What we built</h2>
               <ul className="relative mt-5 space-y-3">
                 {cs.solution.map((s) => (
                   <li key={s} className="flex items-start gap-3 text-[16px] leading-7 text-ink/90">
-                    <LuCircleCheck aria-hidden="true" className="mt-1 size-5 shrink-0 text-[#7fe0ff]" /> {s}
+                    <LuCircleCheck aria-hidden="true" className="mt-1 size-5 shrink-0 text-[#8db0f4]" /> {s}
                   </li>
                 ))}
               </ul>
@@ -156,12 +156,12 @@ function ProjectDetail() {
       <section className="theme-dark relative overflow-hidden border-y border-line bg-night-2 py-20 sm:py-24 lg:py-28">
         <div aria-hidden="true" className="dots absolute inset-0 [mask-image:radial-gradient(60%_50%_at_50%_0%,#000,transparent)]" />
         <Container className="relative">
-          <SectionHeading center kicker="Results & achievements" title="What it changed" />
+          <SectionHeading kicker="Results & achievements" title="What it changed" />
           <Stagger className="mt-12 grid gap-4 sm:mt-14 md:grid-cols-3" gap={0.1}>
             {(cs.results.length ? cs.results : p.highlights).map((r) => (
               <StaggerItem key={r}>
                 <div className="card group relative h-full rounded-[20px] p-7 transition-all duration-500 hover:-translate-y-1">
-                  <span className="grid size-12 place-items-center rounded-2xl bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] text-white shadow-[0_12px_24px_-10px_rgba(18,176,230,.9)] transition-transform duration-500 group-hover:rotate-[-8deg]">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] text-white shadow-[0_12px_24px_-10px_rgba(22,88,216,.9)] transition-transform duration-500 group-hover:rotate-[-8deg]">
                     <LuTrophy aria-hidden="true" className="size-5" />
                   </span>
                   <p className="mt-5 font-display text-[1.2rem] font-semibold leading-snug text-ink">{r}</p>

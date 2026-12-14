@@ -68,8 +68,28 @@ export const benefits = [
   { icon: "trending", title: "Grows with you", text: "Add sites, users and features without starting again." },
 ];
 
-/* FILL — real client testimonials only: { quote, name, role, org } */
-export const testimonials = [];
+/*
+  FILL — real client testimonials only. The section on the About page stays hidden
+  while this list is empty, so no invented reviews ever appear. Add one object per quote:
+
+  {
+    quote: "What the client said, in their words.",
+    name: "Client's name",
+    role: "Their job title",          // optional
+    org: "Their organisation",        // optional
+    photo: "/clients/name.webp",      // optional, put the file in client/public/clients/ (shown as a hexagon)
+    date: "Sep 06, 2024",             // optional, when the feedback was given
+    rating: 4.8,                      // optional, out of 5, only if the client actually gave a rating
+  },
+*/
+// TEMPORARY placeholders so the design is visible. Replace with real quotes (or set back to [])
+// before the site goes live: the site must not show invented reviews.
+export const testimonials = [
+  { quote: "Sample testimonial. A real client's words about working with Sedulous SoftTech will appear here.", name: "Client name", role: "Job title", org: "Organisation", date: "Date", rating: 5 },
+  { quote: "Sample testimonial. A second genuine quote goes here, for example from a railway division or a clinic.", name: "Client name", role: "Job title", org: "Organisation", date: "Date", rating: 4.8 },
+  { quote: "Sample testimonial. A third quote. The rating only shows when the client actually gave one.", name: "Client name", role: "Job title", org: "Organisation", date: "Date", rating: 4.5 },
+  { quote: "Sample testimonial. A fourth quote, so the arrows and dots have something to move between.", name: "Client name", role: "Job title", org: "Organisation", date: "Date" },
+];
 
 /* ---------------- Work: case studies ---------------- */
 
@@ -212,3 +232,26 @@ export const postMeta = {
     figure: { src: "/photos/laptop-work.webp", caption: "Reviewing a dashboard with its users" },
   },
 };
+
+/* ---------------- Contact: project enquiry options ---------------- */
+
+/* DRAFT — budget ranges shown in the enquiry. Change them to the ranges you actually quote. */
+export const enquiryBudgets = ["Under ₹1 lakh", "₹1–5 lakh", "₹5–15 lakh", "₹15 lakh+", "Not sure yet"];
+
+/* DRAFT — timeline choices shown in the enquiry */
+export const enquiryTimelines = ["As soon as possible", "Within 1–3 months", "3–6 months", "Flexible"];
+
+/*
+  FILL — awards, certifications, recognitions and partnerships. Genuine ones only.
+  kind: "Award" | "Certification" | "Recognition" | "Partnership"
+  { kind, title, by, year, logo }   // logo optional, e.g. "/awards/iso.webp" in client/public/awards/
+
+  TEMPORARY placeholders so the design is visible. Replace with real entries
+  (or set back to []) before the site goes live: the site must not show invented credentials.
+*/
+export const awards = [
+  { kind: "Award", title: "Sample award: replace with a real one", by: "Awarding body", year: "Year" },
+  { kind: "Certification", title: "Sample certification: e.g. a quality or security standard", by: "Certifying body", year: "Year" },
+  { kind: "Recognition", title: "Sample recognition: e.g. a government or industry registration", by: "Issuing body", year: "Year" },
+  { kind: "Partnership", title: "Sample partnership: e.g. a technology partner programme", by: "Partner", year: "Year" },
+];

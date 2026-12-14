@@ -18,7 +18,6 @@ function ServiceFlow() {
     <section className="py-20 sm:py-24 lg:py-28">
       <Container>
         <SectionHeading
-          center
           kicker="Services overview"
           title="Five services that work as one system"
           intro="Most of our projects connect several of them: devices collect, apps act, platforms manage, analytics explain and AI automates."
@@ -31,13 +30,13 @@ function ServiceFlow() {
             <>
               <motion.span
                 aria-hidden="true"
-                className="absolute top-[31px] hidden size-4 -translate-x-1/2 rounded-full bg-brand shadow-[0_0_18px_4px_rgba(18,176,230,.7)] lg:block"
+                className="absolute top-[31px] hidden size-4 -translate-x-1/2 rounded-full bg-brand shadow-[0_0_18px_4px_rgba(22,88,216,.7)] lg:block"
                 animate={{ left: ["10%", "90%"] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", repeatDelay: 0.6 }}
               />
               <motion.span
                 aria-hidden="true"
-                className="absolute left-[31px] size-4 -translate-y-1/2 rounded-full bg-brand shadow-[0_0_18px_4px_rgba(18,176,230,.7)] lg:hidden"
+                className="absolute left-[31px] size-4 -translate-y-1/2 rounded-full bg-brand shadow-[0_0_18px_4px_rgba(22,88,216,.7)] lg:hidden"
                 animate={{ top: ["4%", "96%"] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", repeatDelay: 0.6 }}
               />
@@ -53,7 +52,7 @@ function ServiceFlow() {
                 transition={{ duration: 0.6, delay: i * 0.1, ease }}
               >
                 <a href={`#${slug}`} className="group flex gap-5 lg:flex-col lg:items-center lg:text-center">
-                  <span className="relative grid size-[72px] shrink-0 place-items-center rounded-[22px] border border-line bg-panel text-brand-deep shadow-[0_14px_30px_-18px_rgba(10,26,47,.4)] transition-all duration-500 group-hover:-translate-y-1 group-hover:border-transparent group-hover:bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] group-hover:text-white group-hover:shadow-[0_18px_34px_-12px_rgba(18,176,230,.9)]">
+                  <span className="relative grid size-[72px] shrink-0 place-items-center rounded-[22px] border border-line bg-panel text-brand-deep shadow-[0_14px_30px_-18px_rgba(21,21,21,.4)] transition-all duration-500 group-hover:-translate-y-1 group-hover:border-transparent group-hover:bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] group-hover:text-white group-hover:shadow-[0_18px_34px_-12px_rgba(22,88,216,.9)]">
                     <ServiceIcon name={s.icon} className="size-7" />
                   </span>
                   <span className="pt-1 lg:pt-0">

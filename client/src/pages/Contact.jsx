@@ -3,9 +3,9 @@ import { LuClipboardList, LuMessagesSquare, LuCalendarCheck, LuMapPin, LuNavigat
 import { SiWhatsapp } from "react-icons/si";
 import Container from "../components/Container";
 import PageHeader, { GlassCard } from "../components/PageHeader";
-import ContactForm from "../components/ContactForm";
+import ProjectEnquiry from "../components/ProjectEnquiry";
 import ContactInfo from "../components/ContactInfo";
-import { ContactRoute } from "../components/art/LineArt";
+import { ContactRoute, StepsThread, OfficePinArt } from "../components/art/LineArt";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
 import { readOffice } from "../lib/officeHours";
 import { whatsappUrl } from "../lib/whatsapp";
@@ -14,7 +14,7 @@ import Seo from "../components/Seo";
 
 /* What happens after you write to us, taken from the page intro */
 const steps = [
-  { icon: LuClipboardList, title: "Share a few details", text: "Tell us what you need in the form below." },
+  { icon: LuClipboardList, title: "Share a few details", text: "Five short steps below: about you, the service, budget, the project and a final check." },
   { icon: LuMessagesSquare, title: "We reply in a day", text: "Questions, ideas and a rough estimate within one working day." },
   { icon: LuCalendarCheck, title: "Free consultation", text: "The first consultation is free." },
 ];
@@ -72,11 +72,12 @@ function Contact() {
       {/* how it works */}
       <section className="relative pt-16 sm:pt-20">
         <Container>
+          {/* a thread with a travelling pulse joins the three steps, one dot above each */}
+          <StepsThread className="pointer-events-none -mb-1 hidden h-10 md:block" />
           <Stagger as="ol" className="relative grid grid-cols-3 gap-2.5 sm:gap-4" gap={0.12}>
-            <span aria-hidden="true" className="absolute left-[16%] right-[16%] top-[34px] hidden border-t-2 border-dashed border-brand/35 md:block" />
             {steps.map(({ icon: Icon, title, text }) => (
               <StaggerItem key={title} className="card card-lift group relative flex flex-col items-center gap-3 rounded-[18px] p-3 text-center sm:p-5 md:flex-row md:items-start md:gap-4 md:text-left">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] text-white shadow-[0_12px_24px_-10px_rgba(18,176,230,.9)] transition-transform duration-500 group-hover:rotate-[-8deg]">
+                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] text-white shadow-[0_12px_24px_-10px_rgba(22,88,216,.9)] transition-transform duration-500 group-hover:rotate-[-8deg]">
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
                 <span>
@@ -89,18 +90,27 @@ function Contact() {
         </Container>
       </section>
 
-      <section className="py-14 sm:py-16">
-        <Container className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
-          <Reveal className="relative self-start">
-            <div aria-hidden="true" className="absolute -inset-px -z-0 rounded-[19px] bg-[linear-gradient(140deg,rgba(18,176,230,.7),transparent_40%,transparent_70%,rgba(18,176,230,.5))] blur-[1px]" />
-            <div aria-hidden="true" className="absolute -left-20 -top-20 size-72 rounded-full bg-brand/15 blur-3xl" />
-            <div className="relative">
-              <ContactForm />
-            </div>
+      {/* the five-step project enquiry */}
+      <section id="enquiry" className="scroll-mt-24 py-14 sm:py-16">
+        <Container>
+          <Reveal>
+            <ProjectEnquiry />
           </Reveal>
-          <Reveal delay={0.1}>
+        </Container>
+      </section>
+
+      {/* every other way to reach us, side by side, under the phone → mail → chat drawing */}
+      <section className="pb-16 sm:pb-20">
+        <Container>
+          <Reveal className="grid items-end gap-6 md:grid-cols-[1fr_380px] md:gap-12">
+            <div>
+              <p className="text-[14px] font-semibold text-brand-deep">Call, write or chat</p>
+              <p className="mt-2 max-w-md font-display text-[1.6rem] font-semibold leading-tight text-ink sm:text-[1.9rem]">Whichever way suits you, it reaches the same team.</p>
+            </div>
+            <ContactRoute className="hidden md:block" />
+          </Reveal>
+          <Reveal delay={0.1} className="mt-8 sm:mt-10">
             <ContactInfo />
-            <ContactRoute className="mx-auto mt-8 hidden max-w-[340px] lg:block" />
           </Reveal>
         </Container>
       </section>
@@ -108,7 +118,7 @@ function Contact() {
       <section className="pb-24">
         <Container>
           <Reveal>
-            <div className="relative overflow-hidden rounded-[24px] ring-1 ring-line shadow-[0_30px_60px_-30px_rgba(10,26,47,.5)]">
+            <div className="relative overflow-hidden rounded-[24px] ring-1 ring-line shadow-[0_30px_60px_-30px_rgba(21,21,21,.5)]">
               <iframe
                 title={`Map: ${office.mapQuery}`}
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(office.mapQuery)}&z=15&output=embed`}
@@ -118,6 +128,7 @@ function Contact() {
               />
               <div className="theme-dark pointer-events-none absolute inset-x-4 bottom-4 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[340px]">
                 <GlassCard solid className="pointer-events-auto p-5">
+                  <OfficePinArt className="mb-3 max-w-[170px] text-white" />
                   <div className="flex items-start gap-3.5">
                     <span className="relative grid size-11 shrink-0 place-items-center rounded-xl bg-brand text-white">
                       <span aria-hidden="true" className="absolute inset-0 animate-ping rounded-xl bg-brand/50" />

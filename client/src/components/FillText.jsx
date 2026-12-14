@@ -33,7 +33,7 @@ function FillText({ text, as = "h2", className = "" }) {
       </span>
       <motion.span
         aria-hidden="true"
-        className={`mt-5 block h-[3px] w-14 origin-left rounded-full bg-brand ${centered ? "mx-auto" : ""}`}
+        className={`mt-5 block h-[3px] w-14 origin-left rounded-full grad-bar ${centered ? "mx-auto" : ""}`}
         variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] } } }}
       />
     </Tag>

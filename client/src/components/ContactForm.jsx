@@ -122,7 +122,7 @@ export default function ContactForm() {
           {[{ label: "Not sure yet", value: "" }, ...services.map((x) => ({ label: x.title, value: x.title }))].map((o) => (
             <label key={o.label} className="cursor-pointer">
               <input type="radio" value={o.value} className="peer sr-only" {...register("service")} />
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-panel px-4 py-2 text-[14px] font-semibold text-slate transition-all duration-300 hover:border-brand/50 hover:text-ink peer-checked:border-transparent peer-checked:bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] peer-checked:text-white peer-checked:shadow-[0_8px_20px_-8px_rgba(18,176,230,.9)] peer-focus-visible:ring-4 peer-focus-visible:ring-brand/25">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-panel px-4 py-2 text-[14px] font-semibold text-slate transition-all duration-300 hover:border-brand/50 hover:text-ink peer-checked:border-transparent peer-checked:bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] peer-checked:text-white peer-checked:shadow-[0_8px_20px_-8px_rgba(22,88,216,.9)] peer-focus-visible:ring-4 peer-focus-visible:ring-brand/25">
                 {o.label}
               </span>
             </label>
@@ -154,7 +154,7 @@ export default function ContactForm() {
         </p>
       )}
 
-      <Button type="submit" variant="primary" arrow magnetic shine disabled={isSubmitting} className="w-full !whitespace-normal disabled:opacity-60 sm:w-auto sm:!whitespace-nowrap">
+      <Button type="submit" variant="primary" arrow shine disabled={isSubmitting} className="w-full !whitespace-normal disabled:opacity-60 sm:w-auto sm:!whitespace-nowrap">
         {isSubmitting ? "Sending…" : service ? `Get a quote for ${service}` : "Send message"}
       </Button>
     </form>

@@ -57,7 +57,7 @@ function ParticleGlobe({ className = "", count = 1500 }) {
         if (p.push > 0.1 && d > 0) { sx += (dx / d) * p.push; sy += (dy / d) * p.push; }
         const depth = (z2 + 1) / 2; // 0 back … 1 front
         ctx.globalAlpha = 0.18 + depth * 0.82;
-        ctx.fillStyle = depth > 0.55 ? "#d6f5ff" : "#38c6f4";
+        ctx.fillStyle = depth > 0.55 ? "#dbe6ff" : "#8db0f4";
         const s = 0.9 + depth * 2.2;
         ctx.beginPath();
         ctx.arc(sx, sy, s / 2, 0, 6.2832);

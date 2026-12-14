@@ -179,7 +179,7 @@ function ApplicationForm({ role = "" }) {
           {serverMsg}
         </p>
       )}
-      <Button type="submit" arrow magnetic shine disabled={isSubmitting} className="w-full disabled:opacity-60 sm:w-auto">
+      <Button type="submit" arrow shine disabled={isSubmitting} className="w-full disabled:opacity-60 sm:w-auto">
         {isSubmitting ? "Sending…" : "Send application"}
       </Button>
     </form>

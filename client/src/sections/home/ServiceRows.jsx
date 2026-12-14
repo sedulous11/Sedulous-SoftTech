@@ -41,8 +41,12 @@ function ServiceRows() {
 
         <ul ref={listRef} className="mt-16 hidden border-t border-line lg:block" onMouseLeave={() => setHovered(null)}>
           {services.map((s) => (
-            <li
+            <motion.li
               key={s.slug}
+              initial={{ opacity: 0, y: 60 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.45 }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
               onMouseEnter={() => setHovered(s.slug)}
               className="group relative grid gap-6 border-b border-line py-10 transition-colors duration-500 md:grid-cols-[1.1fr_1.3fr_auto] md:items-start md:gap-10"
             >
@@ -72,7 +76,7 @@ function ServiceRows() {
               >
                 View details <LuArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
-            </li>
+            </motion.li>
           ))}
         </ul>
 
@@ -82,8 +86,8 @@ function ServiceRows() {
             <Link key={s.slug} to={`/services/${s.slug}`} className="card group flex h-full flex-col overflow-hidden rounded-[20px]">
               <div className="relative h-40 overflow-hidden">
                 <img src={s.photo} alt="" loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#050c18]/70 to-transparent" />
-                <span className="absolute bottom-3 left-4 grid size-11 place-items-center rounded-xl bg-brand text-white shadow-[0_10px_24px_-8px_rgba(18,176,230,.9)]">
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#091428]/70 to-transparent" />
+                <span className="absolute bottom-3 left-4 grid size-11 place-items-center rounded-xl bg-brand text-white shadow-[0_10px_24px_-8px_rgba(22,88,216,.9)]">
                   <ServiceIcon name={s.icon} className="size-5" />
                 </span>
               </div>

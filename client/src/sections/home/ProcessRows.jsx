@@ -49,13 +49,13 @@ function StepCard({ s }) {
     <Tilt className="h-full" max={5}>
       <div
         className={`card group relative flex h-full flex-col overflow-hidden rounded-[18px] border ${
-          featured ? "theme-dark border-brand bg-[linear-gradient(160deg,#0b3a52_0%,#050c18_100%)] shadow-[0_30px_60px_-30px_rgba(18,176,230,.8)]" : "border-line bg-panel hover:border-ink/30"
+          featured ? "theme-dark border-brand bg-[linear-gradient(160deg,#0b3a52_0%,#070f1f_100%)] shadow-[0_30px_60px_-30px_rgba(22,88,216,.8)]" : "border-line bg-panel hover:border-ink/30"
         } transition-colors`}
       >
         <div className="relative h-32 overflow-hidden [@media(max-height:820px)]:h-20">
           <img src={img} alt="" loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-110" />
-          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,rgba(5,12,24,.75))]" />
-          <span className="absolute right-4 top-4 rounded-full bg-[#fff]/90 px-3 py-1 text-[12px] font-bold text-[#0a7fb0] backdrop-blur">{phase}</span>
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,rgba(9,20,40,.75))]" />
+          <span className="absolute right-4 top-4 rounded-full bg-[#fff]/90 px-3 py-1 text-[12px] font-bold text-[#0f47b8] backdrop-blur">{phase}</span>
         </div>
         <div className="relative flex flex-1 flex-col px-6 pb-6">
           <div className="-mt-7">
@@ -81,7 +81,6 @@ function StepCard({ s }) {
 
 const heading = (
   <SectionHeading
-    center
     kicker="Our process"
     title="How we bring ideas to life"
     intro="Four clear stages, with a working demo at every milestone so you always see progress."

@@ -4,7 +4,7 @@ import { LuArrowDown, LuBriefcase, LuLayers, LuUsers, LuTarget, LuCode, LuBrainC
 import Container from "../components/Container";
 import PageHeader, { GlassCard } from "../components/PageHeader";
 import SectionHeading from "../components/SectionHeading";
-import SpotCard from "../components/SpotCard";
+import { WipeCard, NoteCard, BlueprintCard } from "../components/CreativeCards";
 import Marquee from "../components/Marquee";
 import RollingCounter from "../components/RollingCounter";
 import SwipeDeck from "../components/SwipeDeck";
@@ -12,7 +12,6 @@ import DevConsole from "../components/DevConsole";
 import ApplicationForm from "../components/ApplicationForm";
 import Testimonials from "../components/Testimonials";
 import { Reveal, Stagger, StaggerItem } from "../components/Reveal";
-import Tilt from "../components/Tilt";
 import { culture, benefitsHR, growth, hiringSteps, jobDetails, employeeTestimonials } from "../data/extra";
 import { keyIcons } from "../lib/keyIcons";
 import { readOffice } from "../lib/officeHours";
@@ -110,7 +109,7 @@ function JobRow({ j, open, onToggle, onApply }) {
               <button
                 type="button"
                 onClick={() => onApply(j.title)}
-                className="btn-shine mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(18,176,230,.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-deep"
+                className="btn-shine mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(22,88,216,.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-deep"
               >
                 Apply for this role <LuSend aria-hidden="true" className="size-4" />
               </button>
@@ -137,12 +136,12 @@ function Workplace() {
         <Reveal className="relative">
           <div className="group relative overflow-hidden rounded-[24px] ring-1 ring-line">
             <img src="/photos/office.webp" alt="The Sedulous SoftTech office in Noida" loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-105" />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#050c18]/70 via-transparent" />
-            <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#050c18]/70 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur">
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#091428]/70 via-transparent" />
+            <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#091428]/70 px-3.5 py-1.5 text-[13px] font-semibold text-white backdrop-blur">
               <span className={`size-2 rounded-full ${open ? "bg-[#22c55e]" : "bg-[#f59e0b]"}`} /> {open ? "Office open now" : "Office closed now"}
             </span>
           </div>
-          <img src="/photos/team-meeting.webp" alt="" loading="lazy" className="absolute -bottom-8 -right-4 hidden w-[38%] rounded-[18px] object-cover shadow-[0_30px_60px_-24px_rgba(10,26,47,.7)] ring-4 ring-night sm:block" />
+          <img src="/photos/team-meeting.webp" alt="" loading="lazy" className="absolute -bottom-8 -right-4 hidden w-[38%] rounded-[18px] object-cover shadow-[0_30px_60px_-24px_rgba(21,21,21,.7)] ring-4 ring-night sm:block" />
         </Reveal>
         <div>
           <SectionHeading kicker="Our workplace" title="One office, one team, in Noida" intro="Developers, designers, hardware engineers and project leads work side by side, so questions get answered at the next desk." />
@@ -183,10 +182,10 @@ function Careers() {
       {/* 2. Why work with us */}
       <section className="py-20 sm:py-24 lg:py-28">
         <Container>
-          <SectionHeading center kicker="Why work with us" title="Real work, real ownership" />
+          <SectionHeading kicker="Why work with us" title="Real work, real ownership" />
           <SwipeDeck from="sm" grid="sm:grid-cols-2 sm:gap-5 lg:grid-cols-4" label="Why work with us" className="mt-10 sm:mt-14">
             {perks.map((p, i) => (
-              <SpotCard key={p.title} icon={perkIcons[i]} title={p.title} text={p.text} />
+              <WipeCard key={p.title} icon={perkIcons[i]} title={p.title} text={p.text} />
             ))}
           </SwipeDeck>
         </Container>
@@ -198,23 +197,12 @@ function Careers() {
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading kicker="Company culture" title="How we work together" intro="A few habits that make a small team move fast without breaking things." />
           </div>
-          <Stagger className="grid gap-4 sm:grid-cols-2" gap={0.08}>
-            {culture.map((c) => {
-              const Icon = keyIcons[c.icon];
-              return (
-                <StaggerItem key={c.title}>
-                  <Tilt className="h-full" max={4}>
-                    <div className="card group h-full rounded-[20px] p-6 transition-all duration-500 sm:p-7">
-                      <span className="grid size-12 place-items-center rounded-2xl bg-brand-soft text-brand-deep transition-all duration-500 group-hover:-translate-y-1 group-hover:bg-brand group-hover:text-white">
-                        <Icon aria-hidden="true" className="size-5" />
-                      </span>
-                      <h3 className="mt-5 text-[1.15rem] font-semibold text-ink">{c.title}</h3>
-                      <p className="mt-2 text-[15px] leading-7 text-slate">{c.text}</p>
-                    </div>
-                  </Tilt>
-                </StaggerItem>
-              );
-            })}
+          <Stagger className="grid gap-x-5 gap-y-7 sm:grid-cols-2" gap={0.08}>
+            {culture.map((c, i) => (
+              <StaggerItem key={c.title}>
+                <NoteCard icon={keyIcons[c.icon]} title={c.title} text={c.text} i={i} />
+              </StaggerItem>
+            ))}
           </Stagger>
         </Container>
       </section>
@@ -225,10 +213,10 @@ function Careers() {
       <section className="theme-dark relative overflow-hidden border-y border-line bg-night-2 py-20 sm:py-24 lg:py-28">
         <div aria-hidden="true" className="dots absolute inset-0 [mask-image:radial-gradient(60%_50%_at_50%_0%,#000,transparent)]" />
         <Container className="relative">
-          <SectionHeading center kicker="Employee benefits" title="What you get" />
+          <SectionHeading kicker="Employee benefits" title="What you get" />
           <SwipeDeck from="sm" grid="sm:grid-cols-2 sm:gap-5 lg:grid-cols-4" label="Employee benefits" className="mt-10 sm:mt-14">
             {benefitsHR.map((b) => (
-              <SpotCard key={b.title} icon={keyIcons[b.icon]} title={b.title} text={b.text} />
+              <BlueprintCard key={b.title} icon={keyIcons[b.icon]} title={b.title} text={b.text} />
             ))}
           </SwipeDeck>
         </Container>
@@ -242,7 +230,7 @@ function Careers() {
             <span aria-hidden="true" className="absolute left-[12%] right-[12%] top-[27px] hidden h-0.5 bg-gradient-to-r from-brand/20 via-brand to-brand/20 lg:block" />
             {growth.map((g, i) => (
               <Reveal as="li" key={g.title} delay={i * 0.1} className="relative">
-                <span className="relative z-10 mx-auto grid size-14 place-items-center rounded-full border-4 border-night bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] font-display text-[13px] font-semibold text-white shadow-[0_12px_24px_-8px_rgba(18,176,230,.9)] lg:mx-0 lg:ml-[calc(50%-28px)]">
+                <span className="relative z-10 mx-auto grid size-14 place-items-center rounded-full border-4 border-night bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] font-display text-[13px] font-semibold text-white shadow-[0_12px_24px_-8px_rgba(22,88,216,.9)] lg:mx-0 lg:ml-[calc(50%-28px)]">
                   {g.stage}
                 </span>
                 <div className="card mt-5 rounded-[18px] p-6 text-center transition-all duration-500 hover:-translate-y-1">
@@ -278,7 +266,7 @@ function Careers() {
                         <motion.span
                           layoutId="team-filter"
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)]"
+                          className="absolute inset-0 rounded-full bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)]"
                           transition={{ type: "spring", stiffness: 380, damping: 32 }}
                         />
                       )}
@@ -311,7 +299,7 @@ function Careers() {
       {/* 10. Hiring process */}
       <section className="py-20 sm:py-24 lg:py-28">
         <Container>
-          <SectionHeading center kicker="Hiring process" title="Four steps, about two weeks" />
+          <SectionHeading kicker="Hiring process" title="Four steps, about two weeks" />
           <ol className="relative mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
             {hiringSteps.map((h, i) => {
               const Icon = keyIcons[h.icon];
@@ -320,7 +308,7 @@ function Careers() {
                   <div className="card group relative h-full overflow-hidden rounded-[20px] p-6 transition-all duration-500 hover:-translate-y-1 sm:p-7">
                     <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-brand to-brand-deep transition-transform duration-700 group-hover:scale-x-100" />
                     <div className="flex items-center justify-between">
-                      <span className="grid size-12 place-items-center rounded-2xl bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] text-white shadow-[0_12px_24px_-10px_rgba(18,176,230,.9)] transition-transform duration-500 group-hover:rotate-[-8deg]">
+                      <span className="grid size-12 place-items-center rounded-2xl bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] text-white shadow-[0_12px_24px_-10px_rgba(22,88,216,.9)] transition-transform duration-500 group-hover:rotate-[-8deg]">
                         <Icon aria-hidden="true" className="size-5" />
                       </span>
                       <span className="text-[13px] font-semibold text-brand-deep">Step {i + 1}</span>
@@ -341,7 +329,7 @@ function Careers() {
       {/* 12. Employee gallery */}
       <section className="border-y border-line bg-soft py-20 sm:py-24">
         <Container>
-          <SectionHeading center kicker="Employee gallery" title="Life at Sedulous" />
+          <SectionHeading kicker="Employee gallery" title="Life at Sedulous" />
         </Container>
         <div className="mt-12">
           <Marquee
@@ -350,7 +338,7 @@ function Careers() {
             slow
             gap="gap-5"
             renderItem={(src) => (
-              <img src={src} alt="" loading="lazy" className="h-[170px] w-[250px] rounded-[18px] object-cover shadow-[0_20px_40px_-24px_rgba(10,26,47,.6)] ring-1 ring-line transition-transform duration-500 hover:scale-[1.03] sm:h-[240px] sm:w-[360px]" />
+              <img src={src} alt="" loading="lazy" className="h-[170px] w-[250px] rounded-[18px] object-cover shadow-[0_20px_40px_-24px_rgba(21,21,21,.6)] ring-1 ring-line transition-transform duration-500 hover:scale-[1.03] sm:h-[240px] sm:w-[360px]" />
             )}
           />
         </div>

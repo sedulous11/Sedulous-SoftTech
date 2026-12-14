@@ -17,12 +17,12 @@ function CareersArt({ className = "" }) {
       ? { pathLength: 1 }
       : { pathLength: [0, 0, 1, 1, 0], transition: { duration: 6, times: [0, i * 0.1, i * 0.1 + 0.12, 0.9, 1], repeat: Infinity, ease: "easeOut" } };
   return (
-    <div className={`relative overflow-hidden rounded-[14px] border border-white/10 bg-[#0a1424] ${className}`}>
+    <div className={`relative overflow-hidden rounded-[14px] border border-white/10 bg-[#0c1a34] ${className}`}>
       <svg viewBox="0 0 280 160" role="img" aria-label="Illustration: a desk with a laptop, coffee and an empty chair waiting for you" className="h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round" preserveAspectRatio="xMidYMid meet">
         <path d="M14 132 h252" className="stroke-white/25" strokeWidth="2" />
         {/* laptop */}
-        <rect x="34" y="50" width="100" height="64" rx="6" className="fill-[#0e1a2e] stroke-brand" strokeWidth="2" />
-        <path d="M22 114 h124 l-8 10 h-108 z" className="fill-[#0e1a2e] stroke-brand" strokeWidth="2" />
+        <rect x="34" y="50" width="100" height="64" rx="6" className="fill-[#182845] stroke-brand" strokeWidth="2" />
+        <path d="M22 114 h124 l-8 10 h-108 z" className="fill-[#182845] stroke-brand" strokeWidth="2" />
         {code.map(([x, y, w, c], i) => (
           <motion.path key={y} d={`M${x} ${y} h${w}`} className={c} strokeWidth="3.5" initial={{ pathLength: reduce ? 1 : 0 }} animate={loop(i)} />
         ))}
@@ -30,7 +30,7 @@ function CareersArt({ className = "" }) {
           <motion.rect x="80" y="98" width="2.5" height="9" className="fill-brand" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }} />
         )}
         {/* coffee */}
-        <path d="M156 106 h24 v14 a8 8 0 0 1 -8 8 h-8 a8 8 0 0 1 -8 -8 z" className="fill-[#0e1a2e] stroke-white/70" strokeWidth="2" />
+        <path d="M156 106 h24 v14 a8 8 0 0 1 -8 8 h-8 a8 8 0 0 1 -8 -8 z" className="fill-[#182845] stroke-white/70" strokeWidth="2" />
         <path d="M180 110 a5 5 0 0 1 0 10" className="stroke-white/70" strokeWidth="2" />
         {[162, 172].map((x, i) => (
           <motion.path

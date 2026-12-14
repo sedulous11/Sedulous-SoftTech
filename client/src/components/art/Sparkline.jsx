@@ -16,8 +16,8 @@ function Sparkline({ i = 0 }) {
     <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#12b0e6" stopOpacity=".18" />
-          <stop offset="1" stopColor="#12b0e6" stopOpacity="0" />
+          <stop offset="0" stopColor="#2a6ae6" stopOpacity=".18" />
+          <stop offset="1" stopColor="#2a6ae6" stopOpacity="0" />
         </linearGradient>
       </defs>
       <motion.path

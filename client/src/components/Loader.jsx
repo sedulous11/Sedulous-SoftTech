@@ -30,7 +30,7 @@ function Loader() {
       {show && (
         <motion.div
           aria-hidden="true"
-          className="fixed inset-0 z-[90] grid place-items-center bg-[#060a12]"
+          className="fixed inset-0 z-[90] grid place-items-center bg-[#091428]"
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
         >
@@ -42,7 +42,7 @@ function Loader() {
                 cy="50"
                 r="46"
                 fill="none"
-                stroke="#12b0e6"
+                stroke="#2a6ae6"
                 strokeWidth="3"
                 strokeLinecap="round"
                 initial={{ pathLength: 0 }}
@@ -51,7 +51,7 @@ function Loader() {
               />
             </svg>
             <motion.span
-              className="grid size-16 place-items-center rounded-2xl bg-[#fff] shadow-[0_0_40px_rgba(18,176,230,.5)]"
+              className="grid size-16 place-items-center rounded-2xl bg-[#fff] shadow-[0_0_40px_rgba(22,88,216,.5)]"
               initial={{ scale: 0.6, opacity: 0 }}
               animate={{ scale: [0.6, 1.08, 1], opacity: 1 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

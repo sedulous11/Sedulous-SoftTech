@@ -54,7 +54,7 @@ function StackCard({ s, i, n, progress }) {
         <div aria-hidden="true" className="dots absolute -right-10 -top-10 size-64 opacity-50 [mask-image:radial-gradient(closest-side,#000,transparent)]" />
         <div className="relative grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div className="flex flex-col">
-            <span className="grid size-14 place-items-center rounded-2xl bg-[linear-gradient(145deg,#12b0e6_0%,#0a7fb0_100%)] text-white shadow-[0_14px_28px_-10px_rgba(18,176,230,.9)]">
+            <span className="grid size-14 place-items-center rounded-2xl bg-[linear-gradient(145deg,#2a6ae6_0%,#0f47b8_100%)] text-white shadow-[0_14px_28px_-10px_rgba(22,88,216,.9)]">
               <ServiceIcon name={s.icon} className="size-6" />
             </span>
             <h2 className="mt-5 text-[1.6rem] font-semibold tracking-[-0.025em] text-ink sm:text-[2.2rem]">{s.title}</h2>
@@ -67,7 +67,7 @@ function StackCard({ s, i, n, progress }) {
           </div>
           <div className="group relative min-h-[220px] overflow-hidden rounded-[18px] lg:min-h-0">
             <img src={s.photo} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
-            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(5,12,24,.85)_100%)]" />
+            <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_35%,rgba(9,20,40,.85)_100%)]" />
             <ul className="absolute inset-x-4 bottom-4 flex flex-wrap gap-2">
               {s.stack.slice(0, 4).map((t) => (
                 <li key={t} className="rounded-full bg-[#fff]/15 px-3 py-1 text-[12.5px] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">

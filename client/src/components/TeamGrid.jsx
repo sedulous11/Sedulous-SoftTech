@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { LuGraduationCap, LuArrowUpRight, LuUserPlus } from "react-icons/lu";
@@ -21,10 +22,10 @@ const glare = (e) => {
 function LeadCard({ m }) {
   return (
     <Tilt className="h-full rounded-[24px]" max={5}>
-    <div onMouseMove={glare} className="group/lead relative h-full overflow-hidden rounded-[24px] p-[2px] shadow-[0_30px_70px_-30px_rgba(18,176,230,.6)]">
+    <div onMouseMove={glare} className="group/lead relative h-full overflow-hidden rounded-[24px] p-[2px] shadow-[0_30px_70px_-30px_rgba(22,88,216,.6)]">
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 aspect-square w-[180%] -translate-x-1/2 -translate-y-1/2 animate-spin bg-[conic-gradient(from_0deg,transparent_0deg,#12b0e6_60deg,transparent_120deg,transparent_180deg,#7fdcff_240deg,transparent_300deg)] [animation-duration:7s] motion-reduce:animate-none"
+        className="absolute left-1/2 top-1/2 aspect-square w-[180%] -translate-x-1/2 -translate-y-1/2 animate-spin bg-[conic-gradient(from_0deg,transparent_0deg,#2a6ae6_60deg,transparent_120deg,transparent_180deg,#8db0f4_240deg,transparent_300deg)] [animation-duration:7s] motion-reduce:animate-none"
       />
     <div className="theme-dark card group relative h-full min-h-[480px] sm:min-h-[560px] overflow-hidden rounded-[22px]">
       <span
@@ -33,10 +34,10 @@ function LeadCard({ m }) {
         style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,255,255,.35), transparent 55%)" }}
       />
       <img src={m.photo} alt={m.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,10,18,0)_30%,rgba(6,10,18,.75)_62%,#060a12_100%)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,20,40,0)_30%,rgba(9,20,40,.75)_62%,#060a12_100%)]" />
       <span className="absolute left-5 top-5 rounded-full bg-brand px-3.5 py-1.5 text-[12.5px] font-bold text-white">Leadership</span>
-      <div className="absolute inset-x-0 bottom-0 p-7">
-        <div className="flex items-end justify-between gap-4">
+      <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
           <div>
             <p className="font-display text-[1.6rem] font-semibold leading-tight text-white">{m.name}</p>
             <p className="mt-1 text-[15px] font-semibold text-brand-deep">{m.role}</p>
@@ -54,17 +55,54 @@ function LeadCard({ m }) {
   );
 }
 
-function MemberCard({ m }) {
+/*
+  Rest of the team as a row of tall portraits (the Tecko team effect): every photo is
+  black and white; the one you point at (or tap) widens and turns to colour, and a
+  blue name card slides up from the bottom. The first person starts open.
+*/
+function TeamGallery({ members }) {
+  const [active, setActive] = useState(0);
   return (
-    <div className="theme-dark card group relative aspect-[4/5] overflow-hidden rounded-[16px]">
-      <img src={m.photo} alt={m.name} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-110" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#060a12] via-[#060a12]/10 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
-      <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3.5 transition-transform duration-500 group-hover:-translate-y-1">
-        <span aria-hidden="true" className="mb-2 block h-[3px] w-6 rounded-full bg-brand transition-all duration-500 group-hover:w-10" />
-        <p className="text-[12.5px] font-semibold leading-tight text-white sm:text-[14.5px]">{m.name}</p>
-        {m.role && <p className="mt-0.5 text-[12.5px] text-white/70">{m.role}</p>}
-      </div>
-    </div>
+    <ul className="flex h-[420px] gap-2 sm:h-[560px] sm:gap-3">
+      {members.map((m, i) => {
+        const on = i === active;
+        return (
+          <motion.li
+            key={m.name}
+            variants={{
+              hidden: { opacity: 0, x: 60, scale: 0.92 },
+              show: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.7, ease } },
+            }}
+            className={`relative min-w-0 basis-0 overflow-hidden rounded-[18px] ${on ? "grow-[6] sm:grow-[3.4]" : "grow"} bg-panel-2 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]`}
+          >
+            <button
+              type="button"
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              onClick={() => setActive(i)}
+              aria-expanded={on}
+              aria-label={m.name}
+              className="absolute inset-0 size-full cursor-pointer text-left"
+            >
+              <img
+                src={m.photo}
+                alt=""
+                loading="lazy"
+                className={`absolute inset-0 size-full object-cover object-top transition-[filter,scale] duration-700 ${on ? "scale-100 grayscale-0" : "scale-105 grayscale"}`}
+              />
+              <span
+                className={`absolute inset-x-2.5 bottom-2.5 rounded-[14px] bg-brand px-4 py-3.5 text-white shadow-[0_18px_40px_-16px_rgba(22,88,216,.9)] transition-[translate,opacity] duration-500 sm:inset-x-3 sm:bottom-3 sm:px-5 sm:py-4 ${
+                  on ? "translate-y-0 opacity-100 delay-200" : "pointer-events-none translate-y-[130%] opacity-0"
+                }`}
+              >
+                <span className="block text-[15px] font-semibold leading-tight sm:truncate sm:text-[18px]">{m.name}</span>
+                <span className="mt-1 block text-[12px] sm:truncate sm:text-[13px] text-white/80">{m.role || "Sedulous SoftTech"}</span>
+              </span>
+            </button>
+          </motion.li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -87,44 +125,16 @@ function TeamGrid() {
             <LeadCard m={lead} />
           </Reveal>
 
-          {/* the rest of the team slide in one after another */}
-          <motion.ul
-            className="grid grid-cols-3 content-center gap-2.5 sm:grid-cols-4 sm:gap-4"
+          {/* the rest of the team slide in one after another, then work as the portrait gallery */}
+          <motion.div
+            className="self-stretch"
             initial={reduce ? false : "hidden"}
             whileInView="show"
             viewport={{ once: true, margin: "-80px" }}
             variants={{ show: { transition: { staggerChildren: 0.12, delayChildren: 0.35 } } }}
           >
-            {others.map((m) => (
-              <motion.li
-                key={m.name}
-                variants={{
-                  hidden: { opacity: 0, x: 60, scale: 0.92 },
-                  show: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.7, ease } },
-                }}
-              >
-                <MemberCard m={m} />
-              </motion.li>
-            ))}
-            <motion.li
-              variants={{ hidden: { opacity: 0, x: 60, scale: 0.92 }, show: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.7, ease } } }}
-            >
-              <Link
-                to="/careers"
-                className="card group flex aspect-[4/5] flex-col justify-between rounded-[16px] bg-[linear-gradient(150deg,color-mix(in_srgb,var(--color-brand)_18%,transparent),transparent)] p-2.5 sm:p-4"
-              >
-                <span className="grid size-8 place-items-center rounded-lg bg-brand text-white transition-transform duration-500 group-hover:rotate-12 sm:size-11 sm:rounded-xl">
-                  <LuUserPlus aria-hidden="true" className="size-5" />
-                </span>
-                <span>
-                  <span className="block text-[12.5px] font-semibold leading-tight text-ink sm:text-[15px]">This could be you</span>
-                  <span className="mt-1.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-brand-deep sm:text-[13px]">
-                    View open roles <LuArrowUpRight aria-hidden="true" className="size-3.5" />
-                  </span>
-                </span>
-              </Link>
-            </motion.li>
-          </motion.ul>
+            <TeamGallery members={others} />
+          </motion.div>
         </div>
       </Container>
     </section>
@@ -163,7 +173,7 @@ export function TeamTeaser() {
             ))}
           </motion.ul>
           <div className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
-            <Link to="/about#team" className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(18,176,230,.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-deep">
+            <Link to="/about#team" className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-6 py-3.5 text-[15px] font-semibold text-white shadow-[0_14px_30px_-12px_rgba(22,88,216,.9)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-deep">
               Meet the full team
               <LuArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
