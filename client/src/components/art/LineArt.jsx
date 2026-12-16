@@ -190,3 +190,41 @@ export function OfficePinArt({ className = "" }) {
     </motion.svg>
   );
 }
+
+/* Footer call to action: an idea (light bulb) travels along a dashed line into a conversation */
+export function TalkArt({ className = "" }) {
+  const reduce = useReducedMotion();
+  const trail = "M52 86 C 80 118, 112 40, 146 66";
+  return (
+    <motion.svg viewBox="0 0 230 130" fill="none" aria-hidden="true" className={className} {...viewProps(reduce)}>
+      {/* light bulb */}
+      <motion.path variants={draw(0)} d="M36 74c-9-6-14-15-14-25a24 24 0 0 1 48 0c0 10-5 19-14 25v8H36z" stroke="#fff" strokeOpacity=".85" strokeWidth="1.8" strokeLinejoin="round" />
+      <motion.path variants={draw(0.3)} d="M37 90h18M39 97h14M40 60l6 8 6-8" stroke="#fff" strokeOpacity=".85" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <motion.path variants={draw(0.2)} d="M46 13v-7M70 22l5-5M22 22l-5-5M80 46h7M12 46h-7" stroke="#8db0f4" strokeWidth="1.8" strokeLinecap="round" />
+      {/* the idea's path into the chat */}
+      <motion.path variants={draw(0.6, 1.4)} d={trail} stroke="#8db0f4" strokeWidth="1.6" strokeDasharray="4 6" />
+      {!reduce && (
+        <circle r="3.2" fill="#8db0f4">
+          <animateMotion dur="3.2s" begin="1.8s" repeatCount="indefinite" path={trail} />
+        </circle>
+      )}
+      {/* two speech bubbles, the second one typing */}
+      <motion.path variants={draw(1)} d="M150 22h56a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10h-34l-12 11v-11h-10a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10z" stroke="#fff" strokeOpacity=".85" strokeWidth="1.8" strokeLinejoin="round" />
+      <motion.path variants={draw(1.3)} d="M156 38h44M156 49h30" stroke="#fff" strokeOpacity=".55" strokeWidth="1.8" strokeLinecap="round" />
+      <motion.path variants={draw(1.5)} d="M128 84h44a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9h-30l-10 9v-9h-4a9 9 0 0 1-9-9V93a9 9 0 0 1 9-9z" stroke="#8db0f4" strokeWidth="1.8" strokeLinejoin="round" />
+      {[141, 151, 161].map((cx, i) => (
+        <motion.circle
+          key={cx}
+          variants={pop(1.8 + i * 0.1)}
+          cx={cx}
+          cy="99"
+          r="2.6"
+          fill="#8db0f4"
+          style={box}
+          animate={reduce ? undefined : { opacity: [0.3, 1, 0.3] }}
+          transition={{ duration: 1.2, delay: i * 0.2, repeat: Infinity }}
+        />
+      ))}
+    </motion.svg>
+  );
+}

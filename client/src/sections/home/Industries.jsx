@@ -1,157 +1,129 @@
+import { useState } from "react";
 import {
-  LuTrainFront, LuLandmark, LuFactory, LuHeartPulse, LuWallet, LuShield, LuGraduationCap, LuCog, LuShoppingCart, LuPlane, LuArrowUpRight,
+  LuTrainFront, LuLandmark, LuFactory, LuHeartPulse, LuWallet, LuShield, LuGraduationCap, LuCog, LuShoppingCart, LuPlane, LuArrowRight,
 } from "react-icons/lu";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 import Container from "../../components/Container";
 import SectionHeading from "../../components/SectionHeading";
 import Button from "../../components/Button";
-import Tilt from "../../components/Tilt";
-import IndiaMap from "../../components/art/IndiaMap";
-import { Stagger, StaggerItem } from "../../components/Reveal";
+import { Reveal } from "../../components/Reveal";
 
 /*
-  Bento layout: photo cards for the sectors we have real work in, and smaller
-  cards with their own accent colour for the rest. `span` sets the card size.
+  Expanding panels. One sector is open at a time; pointing at (or tapping,
+  or tabbing to) another panel opens it. Desktop: panels sit side by side and
+  the open one grows wide. Below lg: panels stack and the open one grows tall.
+  Sectors with a photo open on the photo; the rest open on a navy panel.
 */
 const items = [
-  { icon: LuTrainFront, name: "Railways", text: "Field apps, attendance and verification systems used daily across railway divisions.", photo: "/photos/hero-train.webp", span: "big", stat: "Our biggest sector" },
-  { icon: LuLandmark, name: "Government", text: "Secure portals and record systems for departments.", hue: "#6366f1" },
-  { icon: LuFactory, name: "PSUs", text: "Workforce, asset and reporting tools for public-sector units.", hue: "#f59e0b" },
-  { icon: LuHeartPulse, name: "Healthcare", text: "Patient management and clinic software for doctors.", hue: "#f43f5e" },
-  { icon: LuWallet, name: "Fintech", text: "Dashboards, payments and data tools for financial teams.", hue: "#10b981" },
-  { icon: LuShield, name: "Security services", text: "Biometric attendance and salary automation for guard teams.", photo: "/photos/device-biometric.webp", span: "wide" },
-  { icon: LuGraduationCap, name: "Education", text: "School websites, admissions and student management.", hue: "#8b5cf6" },
-  { icon: LuShoppingCart, name: "E-commerce", text: "Online stores with payments, inventory and orders.", hue: "#ec4899" },
-  { icon: LuCog, name: "Manufacturing", text: "IoT sensors, gas detection and plant monitoring.", photo: "/photos/device-gas.webp", span: "wide" },
-  { icon: LuPlane, name: "Travel", text: "Booking, itinerary and customer apps for travel firms.", hue: "#0ea5e9", span: "wide" },
+  { icon: LuTrainFront, name: "Railways", text: "Field apps, attendance and verification systems used daily across railway divisions.", photo: "/photos/hero-train.webp" },
+  { icon: LuLandmark, name: "Government", text: "Secure portals and record systems for departments." },
+  { icon: LuFactory, name: "PSUs", text: "Workforce, asset and reporting tools for public-sector units." },
+  { icon: LuHeartPulse, name: "Healthcare", text: "Patient management and clinic software for doctors." },
+  { icon: LuWallet, name: "Fintech", text: "Dashboards, payments and data tools for financial teams." },
+  { icon: LuShield, name: "Security services", text: "Biometric attendance and salary automation for guard teams.", photo: "/photos/device-biometric.webp" },
+  { icon: LuGraduationCap, name: "Education", text: "School websites, admissions and student management." },
+  { icon: LuShoppingCart, name: "E-commerce", text: "Online stores with payments, inventory and orders." },
+  { icon: LuCog, name: "Manufacturing", text: "IoT sensors, gas detection and plant monitoring.", photo: "/photos/device-gas.webp" },
+  { icon: LuPlane, name: "Travel", text: "Booking, itinerary and customer apps for travel firms." },
 ];
 
-const spanCls = {
-  big: "col-span-2 row-span-2 min-h-[320px] lg:min-h-0",
-  wide: "col-span-2",
-  undefined: "",
-};
-
-/* a spotlight that follows the pointer inside the card */
-const track = (e) => {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-};
-
-function PhotoCard({ item }) {
-  const { icon: Icon, name, text, photo, span, stat } = item;
-  const big = span === "big";
+function Panel({ item, open, onOpen, index, reduce }) {
+  const { icon: Icon, name, text, photo } = item;
+  const id = `industry-${index}`;
   return (
-    <Link
-      to="/contact"
-      className="theme-dark group relative flex h-full min-h-[200px] flex-col justify-end overflow-hidden rounded-[20px] p-6 ring-1 ring-line"
+    <motion.li
+      initial={reduce ? false : { opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: reduce ? 0 : index * 0.05 }}
+      onMouseMove={onOpen}
+      style={{ flexGrow: open ? 7 : 1 }}
+      className={`relative min-w-0 basis-0 overflow-hidden rounded-[20px] transition-[flex-grow,background-color,border-color] duration-700 ease-[cubic-bezier(.22,1,.36,1)] max-lg:flex-none ${
+        open
+          ? "border border-transparent bg-[#0e1f3d] max-lg:h-[340px]"
+          : "border border-line bg-panel hover:border-brand/40 max-lg:h-[68px]"
+      } max-lg:transition-[height]`}
     >
-      <img src={photo} alt="" loading="lazy" className="absolute inset-0 size-full scale-[1.08] object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.16]" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,20,40,.05)_0%,rgba(9,20,40,.55)_45%,rgba(9,20,40,.94)_100%)]" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(120deg,rgba(22,88,216,.35),transparent_55%)] opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-      {stat && (
-        <span className="absolute left-6 top-6 rounded-full bg-[#fff]/15 px-3 py-1 text-[12.5px] font-semibold text-white ring-1 ring-white/25 backdrop-blur-md">{stat}</span>
-      )}
-      <span className="absolute right-6 top-6 grid size-10 place-items-center rounded-full bg-[#fff] text-[#0c1a34] transition-all duration-500 group-hover:rotate-45 group-hover:bg-brand group-hover:text-white">
-        <LuArrowUpRight aria-hidden="true" className="size-5" />
-      </span>
-      <div className="relative">
-        <span className={`grid place-items-center rounded-xl bg-brand text-white shadow-[0_10px_24px_-8px_rgba(22,88,216,.9)] ${big ? "size-14" : "size-11"}`}>
-          <Icon aria-hidden="true" className={big ? "size-7" : "size-5"} />
-        </span>
-        <h3 className={`mt-4 font-semibold tracking-[-0.02em] text-white ${big ? "text-[1.9rem]" : "text-[1.25rem]"}`}>{name}</h3>
-        <p className={`mt-1.5 max-w-md text-white/80 ${big ? "text-[16px] leading-7" : "text-[14px] leading-6"}`}>{text}</p>
-      </div>
-    </Link>
-  );
-}
-
-function AccentCard({ item }) {
-  const { icon: Icon, name, text, hue, span } = item;
-  const wide = span === "wide";
-  return (
-    <Tilt className="h-full" max={6}>
-      <Link
-        to="/contact"
-        onMouseMove={track}
-        style={{ "--hue": hue }}
-        className={`card group relative flex h-full min-h-[200px] overflow-hidden rounded-[20px] p-4 sm:p-5 ${wide ? "flex-row items-center gap-5" : "flex-col"}`}
+      {/* collapsed face: the whole panel is a button */}
+      <button
+        type="button"
+        onClick={onOpen}
+        onFocus={onOpen}
+        aria-expanded={open}
+        aria-controls={id}
+        className={`absolute inset-0 z-10 flex items-center gap-4 px-4 text-left transition-opacity duration-300 lg:flex-col lg:items-center lg:px-0 lg:py-5 ${
+          open ? "pointer-events-none opacity-0" : "opacity-100"
+        }`}
+        tabIndex={open ? -1 : 0}
       >
-        {/* colour glow in the corner that blooms on hover */}
-        <span
-          aria-hidden="true"
-          className="absolute -right-10 -top-10 size-32 rounded-full opacity-25 blur-2xl transition-all duration-700 group-hover:scale-[2.2] group-hover:opacity-35"
-          style={{ background: "var(--hue)" }}
-        />
-        {/* pointer spotlight */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{ background: "radial-gradient(220px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--hue) 16%, transparent), transparent 70%)" }}
-        />
-        {/* corner bracket that grows on hover */}
-        <span aria-hidden="true" className="pointer-events-none absolute right-3.5 top-3.5 size-4 border-r border-t transition-all duration-500 group-hover:size-7" style={{ borderColor: "color-mix(in srgb, var(--hue) 55%, transparent)" }} />
-        {/* fine ring pattern behind the icon */}
-        <svg aria-hidden="true" viewBox="0 0 120 120" className={`absolute text-ink/[.07] transition-transform duration-[1.2s] group-hover:rotate-90 ${wide ? "-left-6 top-1/2 size-36 -translate-y-1/2" : "-left-8 -top-8 size-36"}`} fill="none" stroke="currentColor">
-          <circle cx="60" cy="60" r="20" />
-          <circle cx="60" cy="60" r="36" strokeDasharray="3 5" />
-          <circle cx="60" cy="60" r="52" />
-        </svg>
-
-        <span
-          className="relative grid size-12 shrink-0 place-items-center rounded-[14px] text-white transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-8deg]"
-          style={{
-            background: "linear-gradient(145deg, var(--hue), color-mix(in srgb, var(--hue) 60%, #000))",
-            boxShadow: "0 12px 24px -10px var(--hue)",
-          }}
-        >
-          <Icon aria-hidden="true" className="size-6" />
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand-deep lg:size-11">
+          <Icon aria-hidden="true" className="size-5" />
         </span>
-        <div className={`relative ${wide ? "flex-1" : "mt-auto pt-6"}`}>
-          <h3 className="flex items-center gap-1.5 whitespace-nowrap text-[1rem] font-semibold text-ink sm:text-[1.08rem]">
-            {name}
-            <LuArrowUpRight
-              aria-hidden="true"
-              className="size-4 -translate-x-1 opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100"
-              style={{ color: "var(--hue)" }}
-            />
-          </h3>
-          <p className="mt-1.5 text-[13.5px] leading-5 text-slate">{text}</p>
+        <span className="whitespace-nowrap text-[15.5px] font-semibold text-ink lg:mt-auto lg:rotate-180 lg:[writing-mode:vertical-rl]">{name}</span>
+      </button>
+
+      {/* open face */}
+      <div
+        id={id}
+        aria-hidden={!open}
+        className={`absolute inset-0 transition-opacity duration-500 ${open ? "opacity-100 delay-200" : "pointer-events-none opacity-0"}`}
+      >
+        {photo ? (
+          <>
+            <img src={photo} alt="" loading="lazy" className={`absolute inset-0 size-full object-cover transition-transform duration-[1.4s] ease-out ${open ? "scale-100" : "scale-110"}`} />
+            <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,31,61,0)_25%,rgba(14,31,61,.6)_60%,rgba(14,31,61,.94)_100%)]" />
+          </>
+        ) : (
+          <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(120%_90%_at_85%_0%,#1f4fae_0%,#14305f_38%,#0e1f3d_75%)]" />
+        )}
+        <div className="absolute inset-x-6 bottom-6 w-[min(30rem,calc(100%-3rem))] sm:inset-x-8 sm:bottom-8">
+          <span className="grid size-12 place-items-center rounded-[14px] bg-brand text-white shadow-[0_10px_24px_-8px_rgba(22,88,216,.9)]">
+            <Icon aria-hidden="true" className="size-6" />
+          </span>
+          <h3 className="mt-4 font-display text-[1.75rem] font-semibold leading-tight text-white sm:text-[2rem]">{name}</h3>
+          <p className="mt-2 text-[15px] leading-7 text-white/80">{text}</p>
+          <Link
+            to="/contact"
+            tabIndex={open ? 0 : -1}
+            className="group mt-4 inline-flex items-center gap-2 text-[14.5px] font-semibold text-white"
+          >
+            Talk to us about {name.toLowerCase() === "psus" ? "PSUs" : name.toLowerCase()}
+            <LuArrowRight aria-hidden="true" className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100"
-          style={{ background: "var(--hue)" }}
-        />
-      </Link>
-    </Tilt>
+      </div>
+    </motion.li>
   );
 }
 
 function Industries() {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
   return (
-    <section className="py-20 sm:py-28 lg:py-32">
+    <section className="py-20 sm:py-24 lg:py-28">
       <Container>
-        <div className="grid items-center gap-10 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px]">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <SectionHeading kicker="Industries" title="Solving real problems across every major sector" />
-            <p className="mt-5 max-w-lg text-[16.5px] leading-7 text-slate">
-              From our office in Noida we build and support systems for teams across India.
-            </p>
-            <Button to="/contact" variant="outline" arrow className="mt-8">
+            <Reveal delay={0.1}>
+              <p className="mt-5 max-w-lg text-[16.5px] leading-7 text-slate">
+                From our office in Noida we build and support systems for teams across India.
+              </p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.15}>
+            <Button to="/contact" variant="outline" arrow className="shrink-0">
               Discuss your industry
             </Button>
-          </div>
-          <IndiaMap className="mx-auto max-w-[260px] md:max-w-none" />
+          </Reveal>
         </div>
-        <Stagger className="mt-14 grid grid-flow-dense grid-cols-2 gap-4 md:grid-cols-3 lg:auto-rows-[200px] lg:grid-cols-4" gap={0.05}>
-          {items.map((item) => (
-            <StaggerItem key={item.name} className={spanCls[item.span]}>
-              {item.photo ? <PhotoCard item={item} /> : <AccentCard item={item} />}
-            </StaggerItem>
+
+        <ul className="mt-12 flex flex-col gap-2.5 lg:mt-14 lg:h-[460px] lg:flex-row">
+          {items.map((item, i) => (
+            <Panel key={item.name} item={item} index={i} open={i === active} onOpen={() => setActive(i)} reduce={reduce} />
           ))}
-        </Stagger>
+        </ul>
       </Container>
     </section>
   );

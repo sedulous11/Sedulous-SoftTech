@@ -147,7 +147,7 @@ export function TeamTeaser() {
   const lead = team.find((m) => m.lead) ?? team[0];
   const others = team.filter((m) => m !== lead);
   return (
-    <section className="overflow-hidden py-20 sm:py-24 lg:py-32">
+    <section className="overflow-hidden py-20 sm:py-24 lg:py-28">
       <Container className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div>
           <SectionHeading

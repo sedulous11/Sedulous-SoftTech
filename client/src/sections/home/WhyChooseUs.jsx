@@ -131,7 +131,7 @@ function WhyChooseUs() {
   };
 
   return (
-    <section ref={ref} className="relative overflow-hidden border-y border-line bg-night-2 py-20 sm:py-28 lg:py-32">
+    <section ref={ref} className="relative overflow-hidden border-y border-line bg-night-2 py-20 sm:py-24 lg:py-28">
       <div aria-hidden="true" className="dots absolute inset-0 [mask-image:radial-gradient(60%_50%_at_50%_0%,#000,transparent)]" />
       <Container className="relative">
         <SectionHeading

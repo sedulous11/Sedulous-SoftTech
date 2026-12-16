@@ -1,181 +1,226 @@
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
-import { LuArrowLeft, LuArrowRight, LuArrowUpRight, LuCircleCheck, LuTrainFront, LuHeartPulse, LuUsers } from "react-icons/lu";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { LuArrowDown, LuArrowRight } from "react-icons/lu";
 import Container from "../../components/Container";
-import FillText from "../../components/FillText";
-import { Phone, Laptop } from "../../components/Devices";
+import SectionHeading from "../../components/SectionHeading";
+import { AndroidPhone } from "../../components/RealDevices";
 import { projects } from "../../data/site";
-import useHoverPause from "../../lib/useHoverPause";
 
-/* Pastel card colours, as on appinventiv.com's case-study fan */
-const categoryIcon = { Railways: LuTrainFront, Healthcare: LuHeartPulse, Workforce: LuUsers };
+/*
+  "Innovation, engineered by Sedulous" — pinned scroll story.
+  On large screens the section pins while you scroll: the phone stays in the
+  middle and each project takes over in turn (text, screen and facts change).
+  Below lg it becomes a simple stacked list. Colours follow the theme tokens,
+  so it is chalk white in light mode and navy in dark mode.
+*/
 
-/* Cool brand-toned cards (cyan, ice, sea-green) instead of pastels */
-const tints = ["#e7eefb", "#eeeeea", "#eeeeea", "#e9e9e4", "#f1f1ed"];
+const ease = [0.22, 1, 0.36, 1];
+const STEP_VH = 80;
+const INTRO = "A few of the apps and systems we have built for railways, healthcare and workforce teams."; // scroll distance given to each project
 
-function Card({ p, tint, active }) {
+function CaseLink({ p }) {
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-[18px] p-7 text-[#0c1a34]" style={{ background: tint }}>
-      <div className="flex items-center gap-3">
-        <span className="grid size-11 place-items-center rounded-lg bg-[#0c1a34] text-[#2a6ae6]">
-          {(() => {
-            const Icon = categoryIcon[p.category] || LuUsers;
-            return <Icon aria-hidden="true" className="size-5" />;
-          })()}
-        </span>
-        <div>
-          <h3 className="text-[1.25rem] font-bold leading-tight text-[#0c1a34]">{p.title}</h3>
-          <p className="text-[12.5px] font-medium text-[#0c1a34]/60">{p.category}</p>
+    <Link
+      to={`/portfolio/${p.slug}`}
+      className="group inline-flex items-center gap-3 rounded-xl bg-brand px-5 py-3 text-[15px] font-semibold text-white transition hover:bg-brand-2"
+    >
+      View case study
+      <span className="grid size-7 place-items-center rounded-lg bg-white/20 transition group-hover:translate-x-0.5">
+        <LuArrowRight aria-hidden="true" className="size-4" />
+      </span>
+    </Link>
+  );
+}
+
+function Facts({ p }) {
+  const rows = [
+    ["Client", p.client],
+    ["Sector", p.category],
+    ["Scope", p.highlights.join(" · ")],
+    ["Built with", p.tags.join(" · ")],
+  ];
+  return (
+    <dl className="border-t border-line">
+      {rows.map(([k, v]) => (
+        <div key={k} className="border-b border-line py-4">
+          <dt className="text-[12.5px] font-medium text-slate">{k}</dt>
+          <dd className="mt-1 text-[15px] font-semibold leading-snug text-ink">{v}</dd>
         </div>
-      </div>
-      <p className="mt-4 text-[14.5px] leading-6 text-[#0c1a34]/80">{p.text}</p>
-      <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2">
-        {p.highlights.slice(0, 2).map((h) => (
-          <li key={h} className="flex gap-2 text-[13px] font-semibold leading-5">
-            <LuCircleCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-            {h}
-          </li>
-        ))}
-      </ul>
-      <div className="relative mt-5 flex flex-1 items-end justify-center overflow-hidden rounded-[14px] bg-[#0c1a34] px-6 pt-6">
-        {p.web ? (
-          <div className="w-[96%] translate-y-[8%]">
-            <Laptop src={p.web} alt={`${p.title} web app`} />
-          </div>
-        ) : (
-          <div className="flex items-end gap-3">
-            {p.screens.slice(0, 2).map((src, i) => (
-              <div key={src} className={`w-[104px] ${i ? "translate-y-[22%] rotate-6" : "translate-y-[12%] -rotate-6"}`}>
-                <Phone src={src} alt={`${p.title} screen ${i + 1}`} />
+      ))}
+    </dl>
+  );
+}
+
+function Halo() {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute left-1/2 top-1/2 -z-10 size-[130%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-brand)_22%,transparent),transparent)]"
+    />
+  );
+}
+
+/* Large screens: pinned story */
+function PinnedStory() {
+  const reduce = useReducedMotion();
+  const ref = useRef(null);
+  const n = projects.length;
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (v) => setActive(Math.min(n - 1, Math.max(0, Math.floor(v * n)))));
+  const p = projects[active];
+
+  const jump = (i) => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const span = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (span * (i + 0.5)) / n, behavior: reduce ? "auto" : "smooth" });
+  };
+
+  return (
+    <div ref={ref} className="relative hidden lg:block" style={{ height: `calc(100vh + ${n * STEP_VH}vh)` }}>
+      <div className="sticky top-0 flex h-screen flex-col justify-center pt-20 pb-6">
+        <Container>
+          <SectionHeading kicker="Our work" title="Innovation, engineered by Sedulous" />
+          <p className="mt-4 max-w-2xl text-[16px] leading-7 text-slate">{INTRO}</p>
+
+          <div className="mt-[min(4vh,40px)] grid grid-cols-[56px_minmax(0,1fr)_auto_280px] items-center gap-10">
+            {/* progress rail */}
+            <ol aria-label="Projects" className="flex flex-col gap-2">
+              {projects.map((x, i) => (
+                <li key={x.slug}>
+                  <button
+                    type="button"
+                    onClick={() => jump(i)}
+                    aria-label={`Show ${x.title}`}
+                    aria-current={i === active ? "step" : undefined}
+                    className="group flex flex-col items-start gap-2 py-1"
+                  >
+                    <span className={`text-[12.5px] font-bold tabular-nums transition-colors ${i === active ? "text-brand-deep" : "text-slate group-hover:text-ink"}`}>
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="relative ml-[7px] block h-[clamp(28px,5vh,44px)] w-[2px] overflow-hidden rounded bg-line">
+                      <motion.span
+                        className="absolute inset-0 origin-top bg-brand"
+                        initial={false}
+                        animate={{ scaleY: i < active ? 1 : i === active ? 0.6 : 0 }}
+                        transition={{ duration: reduce ? 0 : 0.5, ease }}
+                      />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+
+            {/* project text */}
+            <div className="relative min-h-[300px]">
+              <motion.div
+                  key={p.slug}
+                  initial={reduce ? false : { opacity: 0, y: 28 }}
+                  animate={{ opacity: 1, y: 0, transition: { duration: 0.55, ease } }}
+                  aria-live="polite"
+                >
+                  <p className="text-[13px] font-semibold text-brand-deep">
+                    {p.category} · {p.client}
+                  </p>
+                  <h3 className="mt-3 font-display text-[2.4rem] font-semibold leading-[1.1] text-ink">{p.title}</h3>
+                  <p className="mt-4 max-w-[26rem] text-[15.5px] leading-7 text-slate">{p.text}</p>
+                  <div className="mt-6">
+                    <CaseLink p={p} />
+                  </div>
+              </motion.div>
+              <p className="mt-10 flex items-center gap-2 text-[13px] text-slate">
+                {active < n - 1 ? (
+                  <>
+                    Keep scrolling: {projects[active + 1].title} <LuArrowDown aria-hidden="true" className="size-3.5" />
+                  </>
+                ) : (
+                  "That's the last project in this list."
+                )}
+              </p>
+            </div>
+
+            {/* phone, screens cross-fade */}
+            <div className="relative isolate w-[min(250px,26vh)]">
+              <Halo />
+              <div className="relative">
+                {projects.map((x, i) => (
+                  <motion.div
+                    key={x.slug}
+                    className={i === 0 ? "relative" : "absolute inset-0"}
+                    initial={false}
+                    animate={{ opacity: i === active ? 1 : 0, y: i === active ? 0 : i < active ? -16 : 16 }}
+                    transition={{ duration: reduce ? 0 : 0.55, ease }}
+                    aria-hidden={i !== active}
+                  >
+                    <AndroidPhone src={x.screens[0]} alt={`${x.title} app`} />
+                  </motion.div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* facts */}
+            <motion.div
+              key={p.slug}
+              initial={reduce ? false : { opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0, transition: { duration: 0.5, ease, delay: reduce ? 0 : 0.1 } }}
+            >
+              <Facts p={p} />
+            </motion.div>
           </div>
-        )}
+        </Container>
       </div>
-      {active && (
-        <Link to="/portfolio" className="mt-5 inline-flex items-center gap-1.5 self-start rounded-lg bg-[#0c1a34] px-5 py-2.5 text-[14px] font-semibold text-white">
-          View success story <LuArrowUpRight aria-hidden="true" className="size-4" />
-        </Link>
-      )}
-    </article>
+    </div>
+  );
+}
+
+/* Small screens: stacked list */
+function StackedList() {
+  return (
+    <Container className="lg:hidden">
+      <SectionHeading kicker="Our work" title="Innovation, engineered by Sedulous" intro={INTRO} />
+      <ol className="mt-10 space-y-8">
+        {projects.map((p, i) => (
+          <motion.li
+            key={p.slug}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease }}
+            className="rounded-[24px] border border-line bg-panel p-6 sm:grid sm:grid-cols-[200px_1fr] sm:items-center sm:gap-8 sm:p-8"
+          >
+            <div className="relative isolate mx-auto w-[180px] sm:w-full">
+              <Halo />
+              <AndroidPhone src={p.screens[0]} alt={`${p.title} app`} />
+            </div>
+            <div className="mt-6 sm:mt-0">
+              <p className="text-[12.5px] font-bold tabular-nums text-slate">{String(i + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</p>
+              <p className="mt-2 text-[13px] font-semibold text-brand-deep">{p.category} · {p.client}</p>
+              <h3 className="mt-2 font-display text-[1.75rem] font-semibold leading-tight text-ink">{p.title}</h3>
+              <p className="mt-3 text-[15px] leading-7 text-slate">{p.text}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {p.tags.map((t) => (
+                  <li key={t} className="rounded-full border border-line px-3 py-1.5 text-[13px] font-semibold text-slate">{t}</li>
+                ))}
+              </ul>
+              <div className="mt-5">
+                <CaseLink p={p} />
+              </div>
+            </div>
+          </motion.li>
+        ))}
+      </ol>
+    </Container>
   );
 }
 
 function ProjectFan() {
-  const reduce = useReducedMotion();
-  const [active, setActive] = useState(0);
-  const [wide, setWide] = useState(true);
-  const n = projects.length;
-  const go = (d) => setActive((a) => (a + d + n) % n);
-  const { paused: pointing, bind: hover } = useHoverPause();
-  const [dragging, setDragging] = useState(false);
-  const paused = pointing || dragging;
-  const AUTOPLAY_MS = 3000;
-
-  // auto-advance every 3 seconds; restarts whenever the active card changes
-  useEffect(() => {
-    if (reduce || paused) return;
-    const id = setTimeout(() => setActive((a) => (a + 1) % n), AUTOPLAY_MS);
-    return () => clearTimeout(id);
-  }, [active, paused, reduce, n]);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 900px)");
-    const set = () => setWide(mq.matches);
-    set();
-    mq.addEventListener("change", set);
-    return () => mq.removeEventListener("change", set);
-  }, []);
-
-  const spread = wide ? 300 : 250;
-
   return (
-    <section
-      className="relative overflow-hidden bg-night py-20 sm:py-28 lg:py-36"
-    >
-      <Container>
-        <FillText
-          text="Innovation, engineered by Sedulous"
-          className="text-[2.1rem] font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-[2.5rem]"
-        />
-
-        <div className="mt-10 flex items-center justify-center gap-3" {...hover}>
-          <button type="button" aria-label="Previous project" onClick={() => go(-1)} className="grid size-11 shrink-0 place-items-center rounded-full border border-ink/25 text-ink transition hover:bg-ink hover:text-night">
-            <LuArrowLeft aria-hidden="true" className="size-4" />
-          </button>
-          <div role="tablist" aria-label="Projects" className="no-scrollbar flex gap-2 overflow-x-auto">
-            {projects.map((p, idx) => (
-              <button
-                key={p.slug}
-                role="tab"
-                type="button"
-                aria-selected={idx === active}
-                onClick={() => setActive(idx)}
-                className={`relative shrink-0 overflow-hidden rounded-md px-4 py-2 text-[14.5px] font-semibold transition-colors duration-300 ${
-                  idx === active ? "bg-ink text-night" : "bg-ink/[.07] text-ink hover:bg-ink/15"
-                }`}
-              >
-                <span className="relative">{p.title}</span>
-                {idx === active && !reduce && (
-                  <motion.span
-                    key={`${active}-${paused}`}
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-brand"
-                    initial={{ scaleX: paused ? 1 : 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: paused ? 0 : AUTOPLAY_MS / 1000, ease: "linear" }}
-                  />
-                )}
-              </button>
-            ))}
-          </div>
-          <button type="button" aria-label="Next project" onClick={() => go(1)} className="grid size-11 shrink-0 place-items-center rounded-full border border-ink/25 text-ink transition hover:bg-ink hover:text-night">
-            <LuArrowRight aria-hidden="true" className="size-4" />
-          </button>
-        </div>
-      </Container>
-
-      {/* fanned cards */}
-      <Container>
-      <div className="relative mt-14 h-[600px] overflow-hidden rounded-[18px] border border-line bg-[radial-gradient(60%_70%_at_50%_30%,rgba(22,88,216,.14),transparent_70%)] pt-6 [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] [perspective:1600px]">
-        {projects.map((p, idx) => {
-          let off = idx - active;
-          if (off > n / 2) off -= n;
-          if (off < -n / 2) off += n;
-          const abs = Math.abs(off);
-          return (
-            <motion.div
-              key={p.slug}
-              className="absolute left-1/2 top-6 h-[540px] w-[320px] cursor-pointer sm:w-[360px]"
-              style={{ zIndex: 10 - abs, marginLeft: wide ? -180 : -160 }}
-              animate={{
-                x: off * spread,
-                y: abs * 26,
-                rotate: off * 4,
-                scale: 1 - abs * 0.08,
-                opacity: abs > 2 ? 0 : abs === 2 ? 0.45 : 1,
-              }}
-              transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 140, damping: 22 }}
-              onClick={() => off !== 0 && setActive(idx)}
-              drag={off === 0 ? "x" : false}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.4}
-              onDragStart={() => setDragging(true)}
-              onDragEnd={(_, info) => {
-                setDragging(false);
-                if (info.offset.x < -80) go(1);
-                if (info.offset.x > 80) go(-1);
-              }}
-              aria-hidden={off !== 0}
-              {...(off === 0 ? hover : {})}
-            >
-              <Card p={p} tint={tints[idx % tints.length]} active={off === 0} />
-            </motion.div>
-          );
-        })}
-      </div>
-      </Container>
+    <section className="relative bg-night py-20 sm:py-24 lg:py-0">
+      <PinnedStory />
+      <StackedList />
     </section>
   );
 }

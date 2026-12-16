@@ -303,7 +303,7 @@ function ProductsAI() {
     <section ref={ref} className="relative overflow-hidden border-y border-line bg-soft py-20 sm:py-24 lg:py-28">
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(color-mix(in_srgb,var(--color-ink)_5%,transparent)_1px,transparent_1px),linear-gradient(90deg,color-mix(in_srgb,var(--color-ink)_5%,transparent)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(70%_60%_at_70%_40%,#000,transparent)]" />
       <div aria-hidden="true" className="absolute -right-40 top-10 size-[520px] rounded-full bg-brand/10 blur-[120px]" />
-      <Container className="relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-16" >
+      <Container className="relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-stretch lg:gap-16">
         {/* left: heading, intro, product tabs and actions */}
         <div>
           <p className="flex items-center gap-2.5 text-[14px] font-semibold text-brand-deep">
@@ -361,8 +361,11 @@ function ProductsAI() {
         </div>
 
         {/* right: the device showcase and its live console */}
-        <div role="tabpanel" aria-label={p.title} className="card rounded-[28px] p-5 sm:p-8" {...hover}>
-          <DeviceStage p={p} reduce={reduce} />
+        <div role="tabpanel" aria-label={p.title} className="card flex flex-col rounded-[28px] p-5 sm:p-8" {...hover}>
+          {/* the device area takes any spare height, so the card always matches the left column */}
+          <div className="flex flex-1 flex-col justify-center">
+            <DeviceStage p={p} reduce={reduce} />
+          </div>
           {/* every console sits in the same grid cell (hidden) so the card is always as tall as the
               tallest one, and switching products never moves the page below */}
           <div className="mt-4 grid">

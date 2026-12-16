@@ -3,18 +3,18 @@ import { AnimatePresence, motion } from "framer-motion";
 import { LuPlus } from "react-icons/lu";
 import Container from "./Container";
 import { Reveal } from "./Reveal";
+import SectionHeading from "./SectionHeading";
 import FaqArt from "./FaqArt";
 import { faqs, company } from "../data/site";
 
 function Faq() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="py-20 sm:py-28 lg:py-32">
+    <section className="py-20 sm:py-24 lg:py-28">
       <Container className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal>
-          <p className="kicker">FAQ</p>
-          <h2 className="mt-3 text-[1.9rem] font-semibold leading-[1.18] tracking-[-0.025em] sm:text-[2.5rem]">Questions we hear often</h2>
-          <p className="mt-5 text-lg leading-8">
+          <SectionHeading kicker="FAQ" title="Questions we hear often" />
+          <p className="mt-5 text-lg leading-8 text-slate">
             Something else on your mind? Write to{" "}
             <a href={`mailto:${company.email}`} className="link">
               {company.email}
@@ -23,11 +23,17 @@ function Faq() {
           </p>
           <FaqArt className="mx-auto mt-10 hidden sm:block lg:mx-0" />
         </Reveal>
-        <Reveal delay={0.1} className="space-y-3">
+        <div className="space-y-3">
           {faqs.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className={`rounded-2xl transition-all duration-300 ${isOpen ? "card" : "border border-line bg-panel hover:border-brand/40 hover:shadow-[0_10px_24px_-16px_rgba(12,26,52,.35)]"}`}>
+              <motion.div
+                key={f.q}
+                initial={{ opacity: 0, y: 50 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                className={`rounded-2xl transition-all duration-300 ${isOpen ? "card" : "border border-line bg-panel hover:border-brand/40 hover:shadow-[0_10px_24px_-16px_rgba(12,26,52,.35)]"}`}>
                 <h3 className="font-sans">
                   <button
                     type="button"
@@ -54,10 +60,10 @@ function Faq() {
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
+              </motion.div>
             );
           })}
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

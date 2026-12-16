@@ -5,7 +5,6 @@ import SectionHeading from "../../components/SectionHeading";
 import Button from "../../components/Button";
 import SwipeDeck from "../../components/SwipeDeck";
 import { posts } from "../../data/site";
-import BlogArt from "../../components/art/BlogArt";
 
 export function PostCard({ p }) {
   return (
@@ -30,11 +29,14 @@ export function PostCard({ p }) {
 
 function BlogSection() {
   return (
-    <section className="bg-soft py-16 sm:py-24 lg:py-28">
+    <section className="bg-soft py-20 sm:py-24 lg:py-28">
       <Container>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading kicker="News & insights" title="From our engineering blog" />
-          <BlogArt className="hidden w-[210px] shrink-0 lg:block" />
+          <SectionHeading
+            kicker="News & insights"
+            title="From our engineering blog"
+            intro="Practical notes from our team on the projects and technology we work with every day."
+          />
           <Button to="/blog" variant="outline" arrow className="shrink-0">
             View all articles
           </Button>

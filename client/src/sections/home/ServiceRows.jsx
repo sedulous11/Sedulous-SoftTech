@@ -31,7 +31,7 @@ function ServiceRows() {
   };
 
   return (
-    <section className="relative py-20 sm:py-28 lg:py-36" onMouseMove={onMove}>
+    <section className="relative py-20 sm:py-24 lg:py-28" onMouseMove={onMove}>
       <Container>
         <SectionHeading
           kicker="Our services"

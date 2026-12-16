@@ -9,6 +9,7 @@ import { setConsent } from "../lib/consent";
 import Grain from "./Grain";
 import SocialLinks from "./SocialLinks";
 import { company, services } from "../data/site";
+import { TalkArt } from "./art/LineArt";
 
 const companyLinks = [
   { label: "About us", to: "/about" },
@@ -63,23 +64,23 @@ function Footer() {
           className="relative overflow-hidden rounded-[18px] bg-[radial-gradient(120%_140%_at_0%_0%,#2a6ae6_0%,#0f2c5c_45%,#070f1f_100%)] px-6 py-7 ring-1 ring-white/10 sm:px-10 sm:py-8"
         >
           <div aria-hidden="true" className="aurora" />
-          <div aria-hidden="true" className="absolute -right-20 -top-24 size-72 rounded-full border-[48px] border-white/10" />
           <div aria-hidden="true" className="absolute -bottom-28 right-40 size-56 rounded-full bg-white/10 blur-2xl" />
-          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between xl:gap-6">
             <div className="flex gap-5">
-              <span className="hidden size-12 shrink-0 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25 sm:grid">
+              <span className="hidden size-12 shrink-0 place-items-center rounded-xl bg-white/15 ring-1 ring-white/25 sm:grid xl:hidden">
                 <LuSparkles aria-hidden="true" className="size-6 text-white" />
               </span>
               <div>
-                <h2 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[1.8rem]">
+                <h2 className="text-[1.5rem] font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[1.8rem] xl:whitespace-nowrap">
                   Have a project in mind? Let's talk.
                 </h2>
-                <p className="mt-2 max-w-xl text-[16px] leading-7 text-white/85">
+                <p className="mt-2 max-w-xl text-[16px] leading-7 text-white/85 xl:max-w-[25rem]">
                   Get a free consultation and a rough estimate within one working day.
                 </p>
               </div>
             </div>
-            <div className="grid shrink-0 gap-3 sm:flex sm:flex-wrap">
+            <TalkArt className="hidden w-[140px] shrink-0 xl:block" />
+            <div className="grid shrink-0 gap-3 sm:flex sm:flex-wrap xl:flex-nowrap">
               <Button to="/contact" variant="light" arrow shine>
                 Book a free consultation
               </Button>

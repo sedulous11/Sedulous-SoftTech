@@ -1,5 +1,5 @@
 import Container from "../../components/Container";
-import FillText from "../../components/FillText";
+import SectionHeading from "../../components/SectionHeading";
 import { Reveal } from "../../components/Reveal";
 import { clients } from "../../data/site";
 
@@ -24,20 +24,21 @@ const ring = [...clients, ...clients, ...clients, ...clients];
 function LogoWall({ title = "Trusted by government departments, PSUs and growing businesses", className = "" }) {
   const step = 360 / ring.length;
   return (
-    <section className={`overflow-hidden py-20 sm:py-28 lg:py-32 ${className}`}>
+    <section className={`overflow-hidden pb-20 sm:pb-24 lg:pb-28 ${className}`}>
       <Container>
-        <FillText
-          text={title}
-          className="max-w-3xl text-[2rem] font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-[2.4rem]"
+        <SectionHeading
+          kicker="Our clients"
+          title={title}
+          intro="Some of the organisations we have built and supported systems for."
         />
       </Container>
-      <Reveal delay={0.1} className="mt-10">
+      <Reveal delay={0.1} className="mt-6 sm:mt-8">
         <div
           role="region"
           aria-label="Our clients"
-          className="logo-arc relative h-[280px] overflow-hidden [--R:620px] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] sm:h-[300px] sm:[--R:1250px]"
+          className="logo-arc relative h-[250px] overflow-hidden [--R:620px] [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)] sm:h-[270px] sm:[--R:1250px]"
         >
-          <div className="logo-arc-ring absolute left-1/2 top-[230px] size-[calc(var(--R)*2)] -translate-x-1/2 rounded-full border-t-2 border-brand/70 bg-[radial-gradient(48%_5%_at_50%_0%,rgba(22,88,216,.35),transparent)] shadow-[0_-12px_50px_-6px_rgba(22,88,216,.55)] sm:top-[250px]">
+          <div className="logo-arc-ring absolute left-1/2 top-[200px] size-[calc(var(--R)*2)] -translate-x-1/2 rounded-full border-t-2 border-brand/70 bg-[radial-gradient(48%_5%_at_50%_0%,rgba(22,88,216,.35),transparent)] shadow-[0_-12px_50px_-6px_rgba(22,88,216,.55)] sm:top-[220px]">
             {ring.map((c, i) => (
               <div
                 key={i}
